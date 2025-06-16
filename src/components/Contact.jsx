@@ -104,7 +104,7 @@ const Contact = () => {
                 <path fill="none" d="M0 0h24v24H0z"></path>
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10h5v-2h-5c-4.34 0-8-3.66-8-8s3.66-8 8-8 8 3.66 8 8v1.43c0 .79-.71 1.57-1.5 1.57s-1.5-.78-1.5-1.57V12c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5c1.38 0 2.64-.56 3.54-1.47.65.89 1.77 1.47 2.96 1.47 1.97 0 3.5-1.6 3.5-3.57V12c0-5.52-4.48-10-10-10zm0 13c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"></path>
               </svg>
-              <span>abusaid7388@gmail.com</span>
+              <span>bmrasel626825@gmail.com</span>
             </p>
 
             <p class="text-sm md:text-xl flex items-center gap-3">
@@ -120,7 +120,7 @@ const Contact = () => {
               >
                 <path d="M426.666 330.667a250.385 250.385 0 0 1-75.729-11.729c-7.469-2.136-16-1.073-21.332 5.333l-46.939 46.928c-60.802-30.928-109.864-80-140.802-140.803l46.939-46.927c5.332-5.333 7.462-13.864 5.332-21.333-8.537-24.531-12.802-50.136-12.802-76.803C181.333 73.604 171.734 64 160 64H85.333C73.599 64 64 73.604 64 85.333 64 285.864 226.136 448 426.666 448c11.73 0 21.334-9.604 21.334-21.333V352c0-11.729-9.604-21.333-21.334-21.333z"></path>
               </svg>
-              <span>+8801608797655</span>
+              <span>+8801822999001</span>
             </p>
 
             <p class="text-sm md:text-xl flex items-center gap-3">
@@ -141,12 +141,13 @@ const Contact = () => {
                   </g>
                 </g>
               </svg>
-              <span>Middle Baddy, Dhaka, Bangladesh - 1212</span>
+              <span> Paltan China Town (West Tower),Naya Paltan, Dhaka - 1000, Bangladesh</span>
+
             </p>
           </div>
 
           <div class="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
-            <a target="_blank" href="https://github.com/said7388">
+            <a target="_blank" href="https://github.com/Rasel6268">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -161,7 +162,7 @@ const Contact = () => {
               </svg>
             </a>
 
-            <a target="_blank" href="https://www.linkedin.com/in/abu-said-bd/">
+            <a target="_blank" href="https://www.linkedin.com/in/webdebwithrasel">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -177,7 +178,7 @@ const Contact = () => {
               </svg>
             </a>
 
-            <a target="_blank" href="https://twitter.com/said7388">
+            <a target="_blank" href="https://x.com/BMRasel88309067">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -192,25 +193,9 @@ const Contact = () => {
               </svg>
             </a>
 
-            <a
-              target="_blank"
-              href="https://stackoverflow.com/users/16840768/abu-said"
-            >
-              <svg
-                stroke="currentColor"
-                fill="currentColor"
-                stroke-width="0"
-                viewBox="0 0 384 512"
-                class="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
-                height="48"
-                width="48"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M290.7 311L95 269.7 86.8 309l195.7 41zm51-87L188.2 95.7l-25.5 30.8 153.5 128.3zm-31.2 39.7L129.2 179l-16.7 36.5L293.7 300zM262 32l-32 24 119.3 160.3 32-24zm20.5 328h-200v39.7h200zm39.7 80H42.7V320h-40v160h359.5V320h-40z"></path>
-              </svg>
-            </a>
+           
 
-            <a target="_blank" href="https://www.facebook.com/abusaid.riyaz/">
+            <a target="_blank" href="https://www.facebook.com/webDeveloperMrAmeli">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
