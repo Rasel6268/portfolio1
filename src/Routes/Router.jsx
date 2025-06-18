@@ -6,9 +6,14 @@ import Roots from "../layouts/Roots";
 
 import AuthCard from "../pages/admin/AuthCard";
 import PortfolioDashboard from "../pages/admin/PortfolioDashboard";
-import AddForm from "../pages/AddProjectForm";
-import AddProjectForm from "../pages/AddProjectForm";
-import AllProjectsPage from "../pages/AllProjectsPage";
+import AddForm from "../pages/admin/AddProjectForm";
+import AddProjectForm from "../pages/admin/AddProjectForm";
+import AllProjectsPage from "../pages/admin/AllProjectsPage";
+import UpdateProject from "../pages/admin/UpdateProject";
+import axios from "axios";
+import Blogs from "../pages/admin/Blogs";
+import BlogList from "../pages/admin/BlogList";
+import Contacts from "../pages/admin/Contacts";
 
 export const router = createBrowserRouter([
     {
@@ -37,6 +42,24 @@ export const router = createBrowserRouter([
                 path: "/admin/add-project",
                 element: <AddProjectForm></AddProjectForm>
 
+            },
+            {
+                path:"/admin/add-blogs",
+                element: <Blogs></Blogs>
+
+            },
+            {
+                path:"/admin/blog-list",
+                element:<BlogList></BlogList>
+            },
+            {
+                path:"/admin/project-update/:id",
+                loader: ({params}) => axios.get(`http://localhost:3000/single_project/${params.id}`),
+                element:<UpdateProject></UpdateProject>
+            },
+            {
+                path:"/admin/contact",
+                element: <Contacts></Contacts>
             }
         ]
 

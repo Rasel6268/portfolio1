@@ -1,102 +1,171 @@
-import React from "react";
+import axios from "axios";
+import React, { useState } from "react";
 
 const Contact = () => {
+  const createdAt = new Date().toLocaleString()
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+    createdAt:createdAt
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+const formAction = `https://formsubmit.co/ajax/bmrasel626825@gmail.com`;
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch(formAction, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+         body: JSON.stringify({
+          ...formData,
+          _subject: `New contact from ${formData.name}`,
+          _template: "table"
+        })
+      });
+
+      const data = await response.json();
+      
+      if (response.ok) {
+        setSubmitStatus({ success: true, message: 'Message sent successfully!' });
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        throw new Error(data.message || 'Failed to send message');
+      }
+    } catch (error) {
+      setSubmitStatus({ success: false, message: error.message });
+    } finally {
+      setIsSubmitting(false);
+    }
+    axios.post("http://localhost:3000/contact",formData)
+  };
+
   return (
-    <div id="contact" class="my-12 lg:my-16 relative mt-24 text-white">
-      <div class="hidden lg:flex flex-col items-center absolute top-24 -right-8">
-        <span class="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
+    <div id="contact" className="my-12 lg:my-16 relative mt-24 text-white">
+      <div className="hidden lg:flex flex-col items-center absolute top-24 -right-8">
+        <span className="bg-[#1a1443] w-fit text-white rotate-90 p-2 px-5 text-xl rounded-md">
           CONTACT
         </span>
-        <span class="h-36 w-[2px] bg-[#1a1443]"></span>
+        <span className="h-36 w-[2px] bg-[#1a1443]"></span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
         <div>
-          <p class="font-medium mb-5 text-[#16f2b3] text-xl uppercase">
+          <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">
             Contact with me
           </p>
 
-          <div class="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5">
-            <p class="text-sm text-[#d3d8e8]">
+          <div className="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5">
+            <p className="text-sm text-[#d3d8e8]">
               If you have any questions or concerns, please don't hesitate to
               contact me. I am open to any work opportunities that align with my
               skills and interests.
             </p>
 
-            <div class="mt-6 flex flex-col gap-4">
-              <div class="flex flex-col gap-2">
-                <label class="text-base">Your Name: </label>
+            {submitStatus && (
+              <div className={`mt-4 p-3 rounded ${
+                submitStatus.success ? 'bg-green-900 text-green-100' : 'bg-red-900 text-red-100'
+              }`}>
+                {submitStatus.message}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+              <div className="flex flex-col gap-2">
+                <label className="text-base">Your Name: </label>
                 <input
-                  class="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
+                  className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
                   type="text"
-                  maxlength="100"
+                  name="name"
+                  maxLength="100"
                   required
-                  value=""
+                  value={formData.name}
+                  onChange={handleChange}
                 />
               </div>
 
-              <div class="flex flex-col gap-2">
-                <label class="text-base">Your Email: </label>
+              <div className="flex flex-col gap-2">
+                <label className="text-base">Your Email: </label>
                 <input
-                  class="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
+                  className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
                   type="email"
-                  maxlength="100"
+                  name="email"
+                  maxLength="100"
                   required
-                  value=""
+                  value={formData.email}
+                  onChange={handleChange}
                 />
               </div>
 
-              <div class="flex flex-col gap-2">
-                <label class="text-base">Your Message: </label>
+              <div className="flex flex-col gap-2">
+                <label className="text-base">Your Message: </label>
                 <textarea
-                  class="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
-                  maxlength="500"
+                  className="bg-[#10172d] w-full border rounded-md border-[#353a52] focus:border-[#16f2b3] ring-0 outline-0 transition-all duration-300 px-3 py-2"
                   name="message"
+                  maxLength="500"
                   required
                   rows="4"
+                  value={formData.message}
+                  onChange={handleChange}
                 ></textarea>
               </div>
 
-              <div class="flex flex-col items-center gap-3">
+              <div className="flex flex-col items-center gap-3">
                 <button
-                  class="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
-                  role="button"
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-5 md:px-12 py-2.5 md:py-3 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
                 >
-                  <span class="flex items-center gap-1">
-                    Send Message
-                    <svg
-                      stroke="currentColor"
-                      fill="none"
-                      stroke-width="2"
-                      viewBox="0 0 24 24"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      height="20"
-                      width="20"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-                      <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5"></path>
-                      <path d="M3 6l9 6l9 -6"></path>
-                      <path d="M15 18h6"></path>
-                      <path d="M18 15l3 3l-3 3"></path>
-                    </svg>
+                  <span className="flex items-center gap-1">
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                    {!isSubmitting && (
+                      <svg
+                        stroke="currentColor"
+                        fill="none"
+                        strokeWidth="2"
+                        viewBox="0 0 24 24"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        height="20"
+                        width="20"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                        <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5"></path>
+                        <path d="M3 6l9 6l9 -6"></path>
+                        <path d="M15 18h6"></path>
+                        <path d="M18 15l3 3l-3 3"></path>
+                      </svg>
+                    )}
                   </span>
                 </button>
               </div>
-            </div>
+            </form>
           </div>
         </div>
 
-        <div class="lg:w-3/4">
-          <div class="flex flex-col gap-5 lg:gap-9">
-            <p class="text-sm md:text-xl flex items-center gap-3">
+        {/* Rest of your existing contact info and social links */}
+        <div className="lg:w-3/4">
+          <div className="flex flex-col gap-5 lg:gap-9">
+            <p className="text-sm md:text-xl flex items-center gap-3">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 24 24"
-                class="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="36"
                 width="36"
                 xmlns="http://www.w3.org/2000/svg"
@@ -107,13 +176,13 @@ const Contact = () => {
               <span>bmrasel626825@gmail.com</span>
             </p>
 
-            <p class="text-sm md:text-xl flex items-center gap-3">
+            <p className="text-sm md:text-xl flex items-center gap-3">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 512 512"
-                class="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="36"
                 width="36"
                 xmlns="http://www.w3.org/2000/svg"
@@ -123,13 +192,13 @@ const Contact = () => {
               <span>+8801822999001</span>
             </p>
 
-            <p class="text-sm md:text-xl flex items-center gap-3">
+            <p className="text-sm md:text-xl flex items-center gap-3">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 24 24"
-                class="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-2 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="36"
                 width="36"
                 xmlns="http://www.w3.org/2000/svg"
@@ -142,18 +211,17 @@ const Contact = () => {
                 </g>
               </svg>
               <span> Paltan China Town (West Tower),Naya Paltan, Dhaka - 1000, Bangladesh</span>
-
             </p>
           </div>
 
-          <div class="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
-            <a target="_blank" href="https://github.com/Rasel6268">
+          <div className="mt-8 lg:mt-16 flex items-center gap-5 lg:gap-10">
+            <a target="_blank" href="https://github.com/Rasel6268" rel="noreferrer">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 512 512"
-                class="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="48"
                 width="48"
                 xmlns="http://www.w3.org/2000/svg"
@@ -162,13 +230,13 @@ const Contact = () => {
               </svg>
             </a>
 
-            <a target="_blank" href="https://www.linkedin.com/in/webdebwithrasel">
+            <a target="_blank" href="https://www.linkedin.com/in/webdebwithrasel" rel="noreferrer">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 24 24"
-                class="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="48"
                 width="48"
                 xmlns="http://www.w3.org/2000/svg"
@@ -178,13 +246,13 @@ const Contact = () => {
               </svg>
             </a>
 
-            <a target="_blank" href="https://x.com/BMRasel88309067">
+            <a target="_blank" href="https://x.com/BMRasel88309067" rel="noreferrer">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 512 512"
-                class="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="48"
                 width="48"
                 xmlns="http://www.w3.org/2000/svg"
@@ -193,15 +261,13 @@ const Contact = () => {
               </svg>
             </a>
 
-           
-
-            <a target="_blank" href="https://www.facebook.com/webDeveloperMrAmeli">
+            <a target="_blank" href="https://www.facebook.com/webDeveloperMrAmeli" rel="noreferrer">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
-                stroke-width="0"
+                strokeWidth="0"
                 viewBox="0 0 512 512"
-                class="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
+                className="bg-[#8b98a5] p-3 rounded-full hover:bg-[#16f2b3] hover:scale-110 transition-all duration-300 text-gray-800 cursor-pointer"
                 height="48"
                 width="48"
                 xmlns="http://www.w3.org/2000/svg"

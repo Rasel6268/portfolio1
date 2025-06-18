@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { api } from '../../api/api';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const AddProjectForm = () => {
   const { register, handleSubmit, formState: { errors } } = useForm();
@@ -10,25 +13,46 @@ const AddProjectForm = () => {
   const statusOptions = ['Active', 'In Progress', 'Completed'];
   const projectTypeOptions = ['Frontend', 'Backend', 'Full Stack'];
   const percentageOptions = {
-    'Active': [],
-    'In Progress': ['10%', '20%', '25%', '30%', '50%', '75%'],
+    'Active': ["Planning (5%)"],
+    'In Progress': ['10%', '20%', '25%', '30%', '50%', '60%', '65%', '75%', "80%"],
     'Completed': ['100%']
   };
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
+    const date = new Date().toLocaleString()
     const formData = {
       ...data,
       status,
       completionPercentage: status === 'Completed' ? '100%' : completionPercentage,
       technologies: technologies.split(',').map(tech => tech.trim()).filter(tech => tech),
     };
+    formData.createdDate = date
+
+    try {
+      const res = await axios.post("http://localhost:3000/add-project", formData);
+
+
+      toast.success("Project added successfully!", {
+        position: "top-right",
+        autoClose: 3000,
+      });
+
+      // Optional: Reset form or state if needed
+    } catch (error) {
+      ;
+
+      toast.error("Something went wrong. Try again.", {
+        position: "top-right",
+        autoClose: 3000,
+      });
+    }
     console.log('Form submitted:', formData);
   };
 
   return (
     <div className="max-w-4xl mx-auto p-8 my-10 bg-white rounded-lg shadow-md">
       <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Add New Project</h2>
-      
+
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         {/* Project Header */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -40,9 +64,8 @@ const AddProjectForm = () => {
               id="projectHeader"
               type="text"
               {...register("projectHeader", { required: "Project header is required" })}
-              className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 ${
-                errors.projectHeader ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-blue-200'
-              }`}
+              className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 ${errors.projectHeader ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-blue-200'
+                }`}
               placeholder="Enter project title"
             />
             {errors.projectHeader && (
@@ -58,9 +81,8 @@ const AddProjectForm = () => {
             <select
               id="projectType"
               {...register("projectType", { required: "Project type is required" })}
-              className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 ${
-                errors.projectType ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-blue-200'
-              }`}
+              className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 ${errors.projectType ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-blue-200'
+                }`}
               defaultValue=""
             >
               <option value="" disabled>Select project type</option>
@@ -83,9 +105,8 @@ const AddProjectForm = () => {
             id="projectDetails"
             rows={5}
             {...register("projectDetails", { required: "Project details are required" })}
-            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 ${
-              errors.projectDetails ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-blue-200'
-            }`}
+            className={`w-full px-4 py-3 border rounded-md focus:outline-none focus:ring-2 ${errors.projectDetails ? 'border-red-500 focus:ring-red-200' : 'border-gray-300 focus:ring-blue-200'
+              }`}
             placeholder="Describe your project..."
           />
           {errors.projectDetails && (
@@ -135,11 +156,10 @@ const AddProjectForm = () => {
                 key={option}
                 type="button"
                 onClick={() => setStatus(option)}
-                className={`py-3 px-4 rounded-md border text-sm ${
-                  status === option
+                className={`py-3 px-4 rounded-md border text-sm ${status === option
                     ? 'bg-blue-100 border-blue-500 text-blue-700'
                     : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
-                }`}
+                  }`}
               >
                 {option}
               </button>
@@ -162,11 +182,10 @@ const AddProjectForm = () => {
                   key={percent}
                   type="button"
                   onClick={() => setCompletionPercentage(percent)}
-                  className={`py-3 px-4 rounded-md border text-sm ${
-                    completionPercentage === percent
+                  className={`py-3 px-4 rounded-md border text-sm ${completionPercentage === percent
                       ? 'bg-blue-100 border-blue-500 text-blue-700'
                       : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
-                  }`}
+                    }`}
                 >
                   {percent}
                 </button>
@@ -222,3 +241,7 @@ const AddProjectForm = () => {
 };
 
 export default AddProjectForm;
+
+
+
+

@@ -1,4 +1,5 @@
 import { FiBriefcase, FiUsers, FiSettings, FiBarChart2, FiFileText, FiMail } from 'react-icons/fi';
+import { Link } from 'react-router';
 
 const PortfolioDashboard = () => {
     // Sample data
@@ -91,7 +92,7 @@ const PortfolioDashboard = () => {
                                     <FiFileText className="h-5 w-5 text-blue-600" />
                                 </div>
                                 <div>
-                                    <h3 className="font-medium text-gray-900">Add New Project</h3>
+                                    <Link to='/admin/add-project' className="font-medium text-gray-900">Add New Project</Link>
                                     <p className="text-sm text-gray-500">Showcase your latest work</p>
                                 </div>
                             </button>
@@ -100,7 +101,7 @@ const PortfolioDashboard = () => {
                                     <FiSettings className="h-5 w-5 text-purple-600" />
                                 </div>
                                 <div>
-                                    <h3 className="font-medium text-gray-900">Customize Portfolio</h3>
+                                    <h3 className="font-medium text-gray-900">Add Blog</h3>
                                     <p className="text-sm text-gray-500">Update your theme and layout</p>
                                 </div>
                             </button>

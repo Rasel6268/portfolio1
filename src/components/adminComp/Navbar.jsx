@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { FiMail, FiHome, FiPieChart, FiDollarSign, FiSettings, FiMenu, FiX } from 'react-icons/fi';
+import { FiMail, FiHome, FiPieChart, FiFileText, FiSettings, FiMenu, FiX } from 'react-icons/fi';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -9,7 +9,8 @@ const Navbar = () => {
   const navLinks = [
     { id: 'dashboard', name: 'Dashboard', icon: <FiHome className="mr-2" />, path: '/admin/dashboard' },
     { id: 'portfolio', name: 'Project', icon: <FiPieChart className="mr-2" />, path: '/admin/all-project' },
-    { id: 'transactions', name: 'Transactions', icon: <FiDollarSign className="mr-2" />, path: '/transactions' },
+    { id: 'Blogs', name: 'Blogs', icon: <FiFileText className="mr-2" />, path: '/admin/blog-list' },
+    { id: 'contact', name: 'Contact', icon: <FiSettings className="mr-2" />, path: '/admin/contact' },
     { id: 'settings', name: 'Settings', icon: <FiSettings className="mr-2" />, path: '/settings' }
   ];
 

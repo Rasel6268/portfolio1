@@ -1,337 +1,290 @@
-import React from "react";
+import React, { useState } from "react";
+import { FiHeart, FiMessageSquare, FiClock, FiArrowRight } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 const Blog = () => {
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [hoveredBlog, setHoveredBlog] = useState(null);
+
+  const blogs = [
+    {
+      id: 1,
+      title: "How does ChatGPT generate human-like text?",
+      excerpt: "ChatGPT, developed by OpenAI, is a cutting-edge language model that has made a significant impact in...",
+      date: "2 years ago",
+      readTime: "3 Min Read",
+      likes: 20,
+      comments: 2,
+      url: "https://dev.to/said7388/how-does-chatgpt-generate-human-like-text-4h07",
+      category: "AI",
+      image: "https://images.unsplash.com/photo-1649255214972-2af107d9a26c"
+    },
+    {
+      id: 2,
+      title: "Build an awesome GitHub developer portfolio",
+      excerpt: "In the software development world, it's crucial to effectively present your work alongside the code...",
+      date: "9 months ago",
+      readTime: "2 Min Read",
+      likes: 155,
+      comments: 28,
+      url: "https://dev.to/said7388/build-an-awesome-github-developer-portfolio-54ka",
+      category: "Development",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+    },
+    {
+      id: 3,
+      title: "Asynchronous programming in Javascript",
+      excerpt: "JavaScript, being a single-threaded language, can only process one task at a time. This can result in...",
+      date: "2 years ago",
+      readTime: "3 Min Read",
+      likes: 7,
+      comments: 0,
+      url: "https://dev.to/said7388/asynchronous-programming-in-javascript-4mep",
+      category: "JavaScript",
+      image: "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a"
+    },
+    {
+      id: 4,
+      title: "Scope in Javascript",
+      excerpt: "JavaScript, renowned for its versatility, stands as a pivotal language in the realm of web...",
+      date: "9 months ago",
+      readTime: "2 Min Read",
+      likes: 5,
+      comments: 0,
+      url: "https://dev.to/said7388/scop-in-javascript-1fjc",
+      category: "JavaScript",
+      image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479"
+    },
+    {
+      id: 5,
+      title: "Git Cheatsheet that will make you a master in Git",
+      excerpt: "Introduction to Git. Git is a widely used version control system that allows developers to...",
+      date: "2 years ago",
+      readTime: "5 Min Read",
+      likes: 16,
+      comments: 0,
+      url: "https://dev.to/said7388/git-cheatsheet-that-will-make-you-a-master-in-git-11l4",
+      category: "Tools",
+      image: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2"
+    },
+    {
+      id: 6,
+      title: "Scope in Javascript with example",
+      excerpt: "JavaScript is a powerful and versatile programming language that is widely used for web development...",
+      date: "2 years ago",
+      readTime: "2 Min Read",
+      likes: 7,
+      comments: 0,
+      url: "https://dev.to/said7388/scop-in-javascript-with-example-2doe",
+      category: "JavaScript",
+      image: "https://images.unsplash.com/photo-1542903660-eedba2cda473"
+    }
+  ];
+
+  const categories = ['All', ...new Set(blogs.map(blog => blog.category))];
+
+  const filteredBlogs = activeFilter === 'All' 
+    ? blogs 
+    : blogs.filter(blog => blog.category === activeFilter);
+
+  // Animation variants
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   return (
     <div
       id="blogs"
-      class="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
+      className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
     >
-      <div class="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20"></div>
+      {/* Background effect */}
+      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20"></div>
 
-      <div class="flex justify-center -translate-y-[1px]">
-        <div class="w-3/4">
-          <div class="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent w-full"></div>
+      {/* Section divider */}
+      <div className="flex justify-center -translate-y-[1px]">
+        <div className="w-3/4">
+          <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent w-full"></div>
         </div>
       </div>
 
-      <div class="flex justify-center my-5 lg:py-8">
-        <div class="flex items-center">
-          <span class="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span class="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Blogs
-          </span>
-          <span class="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8 xl:gap-10">
-        <div class="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
-          <div class="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-           
-          </div>
-          <div class="p-2 sm:p-3 flex flex-col">
-            <div class="flex justify-between items-center text-[#16f2b3] text-sm">
-              <p>2 years ago</p>
-              <div class="flex items-center gap-3">
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"
-                    ></path>
-                  </svg>
-                  <span>20</span>
-                </p>
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 512 512"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M448 0H64C28.7 0 0 28.7 0 64v288c0 35.3 28.7 64 64 64h96v84c0 9.8 11.2 15.5 19.1 9.7L304 416h144c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64z"></path>
-                  </svg>
-                  <span>2</span>
-                </p>
-              </div>
-            </div>
-            <a
-              target="_blank"
-              href="https://dev.to/said7388/how-does-chatgpt-generate-human-like-text-4h07"
+      {/* Section header */}
+      <div className="flex justify-center my-5 lg:py-8">
+        <div className="flex flex-col items-center">
+          <div className="flex items-center">
+            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+            <motion.span 
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              transition={{ type: 'spring', stiffness: 300 }}
+              className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md mx-3"
             >
-              <p class="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500">
-                How does ChatGPT generate human-like text?
-              </p>
-            </a>
-            <p class="mb-2 text-sm text-[#16f2b3]">3 Min Read</p>
-            <p class="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
-              ChatGPT, developed by OpenAI, is a cutting-edge language model
-              that has made a significant impact in...
-            </p>
+              My Blogs
+            </motion.span>
+            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
           </div>
-        </div>
-
-        <div class="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
-          <div class="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-            
-          </div>
-          <div class="p-2 sm:p-3 flex flex-col">
-            <div class="flex justify-between items-center text-[#16f2b3] text-sm">
-              <p>9 months ago</p>
-              <div class="flex items-center gap-3">
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"
-                    ></path>
-                  </svg>
-                  <span>155</span>
-                </p>
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 512 512"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M448 0H64C28.7 0 0 28.7 0 64v288c0 35.3 28.7 64 64 64h96v84c0 9.8 11.2 15.5 19.1 9.7L304 416h144c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64z"></path>
-                  </svg>
-                  <span>28</span>
-                </p>
-              </div>
-            </div>
-            <a
-              target="_blank"
-              href="https://dev.to/said7388/build-an-awesome-github-developer-portfolio-54ka"
-            >
-              <p class="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500">
-                Build an awesome GitHub developer portfolio.
-              </p>
-            </a>
-            <p class="mb-2 text-sm text-[#16f2b3]">2 Min Read</p>
-            <p class="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
-              In the software development world, it's crucial to effectively
-              present your work alongside the code...
-            </p>
-          </div>
-        </div>
-
-        <div class="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
-          <div class="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-            
-          </div>
-          <div class="p-2 sm:p-3 flex flex-col">
-            <div class="flex justify-between items-center text-[#16f2b3] text-sm">
-              <p>2 years ago</p>
-              <div class="flex items-center gap-3">
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"
-                    ></path>
-                  </svg>
-                  <span>7</span>
-                </p>
-              </div>
-            </div>
-            <a
-              target="_blank"
-              href="https://dev.to/said7388/asynchronous-programming-in-javascript-4mep"
-            >
-              <p class="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500">
-                Asynchronous programming in Javascript
-              </p>
-            </a>
-            <p class="mb-2 text-sm text-[#16f2b3]">3 Min Read</p>
-            <p class="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
-              JavaScript, being a single-threaded language, can only process one
-              task at a time. This can result in...
-            </p>
-          </div>
-        </div>
-
-        <div class="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
-          <div class="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-            
-          </div>
-          <div class="p-2 sm:p-3 flex flex-col">
-            <div class="flex justify-between items-center text-[#16f2b3] text-sm">
-              <p>9 months ago</p>
-              <div class="flex items-center gap-3">
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"
-                    ></path>
-                  </svg>
-                  <span>5</span>
-                </p>
-              </div>
-            </div>
-            <a
-              target="_blank"
-              href="https://dev.to/said7388/scop-in-javascript-1fjc"
-            >
-              <p class="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500">
-                Scop in Javascript.
-              </p>
-            </a>
-            <p class="mb-2 text-sm text-[#16f2b3]">2 Min Read</p>
-            <p class="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
-              JavaScript, renowned for its versatility, stands as a pivotal
-              language in the realm of web...
-            </p>
-          </div>
-        </div>
-
-        <div class="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
-          <div class="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-            
-          </div>
-          <div class="p-2 sm:p-3 flex flex-col">
-            <div class="flex justify-between items-center text-[#16f2b3] text-sm">
-              <p>2 years ago</p>
-              <div class="flex items-center gap-3">
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"
-                    ></path>
-                  </svg>
-                  <span>16</span>
-                </p>
-              </div>
-            </div>
-            <a
-              target="_blank"
-              href="https://dev.to/said7388/git-cheatsheet-that-will-make-you-a-master-in-git-11l4"
-            >
-              <p class="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500">
-                Git Cheatsheet that will make you a&nbsp;master in Git
-              </p>
-            </a>
-            <p class="mb-2 text-sm text-[#16f2b3]">5 Min Read</p>
-            <p class="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
-              Introduction to&nbsp;Git Git is a widely used version control
-              system that allows developers to...
-            </p>
-          </div>
-        </div>
-
-        <div class="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group">
-          <div class="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-           
-          </div>
-          <div class="p-2 sm:p-3 flex flex-col">
-            <div class="flex justify-between items-center text-[#16f2b3] text-sm">
-              <p>2 years ago</p>
-              <div class="flex items-center gap-3">
-                <p class="flex items-center gap-1">
-                  <svg
-                    stroke="currentColor"
-                    fill="currentColor"
-                    stroke-width="0"
-                    viewBox="0 0 16 16"
-                    height="1em"
-                    width="1em"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"
-                    ></path>
-                  </svg>
-                  <span>7</span>
-                </p>
-              </div>
-            </div>
-            <a
-              target="_blank"
-              href="https://dev.to/said7388/scop-in-javascript-with-example-2doe"
-            >
-              <p class="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500">
-                Scop in Javascript with example
-              </p>
-            </a>
-            <p class="mb-2 text-sm text-[#16f2b3]">2 Min Read</p>
-            <p class="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
-              JavaScript is a powerful and versatile programming language that
-              is widely used for web development....
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-center mt-5 lg:mt-12">
-        <a
-          class="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-3 md:px-8 py-3 md:py-4 text-center text-xs md:text-sm font-medium uppercase tracking-wider text-white no-underline transition-all duration-200 ease-out hover:text-white hover:no-underline md:font-semibold"
-          role="button"
-          href="/blog"
-        >
-          <span>View More</span>
-          <svg
-            stroke="currentColor"
-            fill="currentColor"
-            stroke-width="0"
-            viewBox="0 0 448 512"
-            height="16"
-            width="16"
-            xmlns="http://www.w3.org/2000/svg"
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mt-4 text-gray-400 text-center max-w-2xl"
           >
-            <path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path>
-          </svg>
-        </a>
+            Thoughts, tutorials and insights about web development and technology.
+          </motion.p>
+        </div>
       </div>
+
+      {/* Filter buttons with motion */}
+      <motion.div 
+        className="flex flex-wrap justify-center gap-3 mb-8 px-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+      >
+        {categories.map(category => (
+          <motion.button
+            key={category}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setActiveFilter(category)}
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              activeFilter === category
+                ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg'
+                : 'bg-[#1a1443] text-gray-300 hover:bg-[#25213b]'
+            }`}
+          >
+            {category}
+          </motion.button>
+        ))}
+      </motion.div>
+
+      {/* Blogs grid */}
+      <motion.div 
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10 px-4"
+        variants={container}
+        initial="hidden"
+        animate="show"
+      >
+        {filteredBlogs.map((blog) => (
+          <motion.div
+            key={blog.id}
+            variants={item}
+            whileHover={{ y: -5 }}
+            onMouseEnter={() => setHoveredBlog(blog.id)}
+            onMouseLeave={() => setHoveredBlog(null)}
+            className="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-300 bg-[#1b203e] rounded-lg relative group overflow-hidden shadow-lg"
+          >
+            {/* Image with overlay */}
+            <div className="h-44 lg:h-52 w-full cursor-pointer overflow-hidden relative">
+              <img
+                src={blog.image}
+                alt={blog.title}
+                className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              {/* Hover overlay */}
+              <div className={`absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4`}>
+                <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <h3 className="text-white font-bold text-lg">{blog.title}</h3>
+                  <p className="text-gray-300 text-sm line-clamp-2">{blog.excerpt}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4">
+              <div className="flex justify-between items-center mb-2">
+                <span className="flex items-center text-xs text-[#16f2b3]">
+                  <FiClock className="mr-1" />
+                  {blog.date}
+                </span>
+                <div className="flex items-center gap-3 text-xs text-[#16f2b3]">
+                  <span className="flex items-center">
+                    <FiHeart className="mr-1" />
+                    {blog.likes}
+                  </span>
+                  {blog.comments > 0 && (
+                    <span className="flex items-center">
+                      <FiMessageSquare className="mr-1" />
+                      {blog.comments}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={blog.url}
+              >
+                <h3 className="my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500 line-clamp-2">
+                  {blog.title}
+                </h3>
+              </a>
+              
+              <p className="mb-3 text-sm text-[#16f2b3]">{blog.readTime}</p>
+              
+              <p className="text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3">
+                {blog.excerpt}
+              </p>
+
+              {/* Read more button */}
+              <a
+                href={blog.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-1 rounded bg-gradient-to-r from-pink-500 to-violet-600 px-3 py-2 text-center text-xs font-medium text-white hover:shadow-lg transition-all"
+              >
+                <span>Read Article</span>
+                <FiArrowRight />
+              </a>
+            </div>
+
+            {/* Category badge */}
+            <div className="absolute top-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
+              {blog.category}
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {/* Empty state */}
+      {filteredBlogs.length === 0 && (
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-12"
+        >
+          <p className="text-gray-400">No blogs found in this category.</p>
+        </motion.div>
+      )}
+
+      {/* View more button */}
+      {filteredBlogs.length > 0 && (
+        <motion.div 
+          className="flex justify-center mt-8 lg:mt-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6 }}
+        >
+          <a
+            className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 text-center text-sm font-medium text-white hover:shadow-lg transition-all"
+            href="/blog"
+          >
+            <span>View More Articles</span>
+            <FiArrowRight />
+          </a>
+        </motion.div>
+      )}
     </div>
   );
 };
