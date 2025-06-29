@@ -53,7 +53,67 @@ const ProjectPortfolio = () => {
             completionPercentage: "100%",
             createdDate: new Date().toISOString(),
           },
-          // ... other sample projects
+          {
+            id: 2,
+            projectHeader: "Blog Website",
+            projectDetails:
+              "A blog platform where users can register, write, edit, and delete blog posts.",
+            technologies: ["Next.js", "Express.js", "MongoDB", "Tailwind CSS"],
+            projectType: "Full Stack",
+            imageUrl:
+              "https://images.unsplash.com/photo-1584697964190-62d7e3f39f7b",
+            liveDemoUrl: "https://blogsite.example.com",
+            githubRepo: "https://github.com/you/blog-platform",
+            status: "Ongoing",
+            completionPercentage: "80%",
+            createdDate: new Date().toISOString(),
+          },
+          {
+            id: 3,
+            projectHeader: "Portfolio Website",
+            projectDetails:
+              "Personal portfolio to showcase projects, skills, and contact info.",
+            technologies: ["HTML", "CSS", "JavaScript"],
+            projectType: "Frontend",
+            imageUrl:
+              "https://images.unsplash.com/photo-1503264116251-35a269479413",
+            liveDemoUrl: "https://youportfolio.com",
+            githubRepo: "https://github.com/you/portfolio",
+            status: "Completed",
+            completionPercentage: "100%",
+            createdDate: new Date().toISOString(),
+          },
+          {
+            id: 4,
+            projectHeader: "Task Manager API",
+            projectDetails:
+              "A RESTful API for managing tasks with user authentication and CRUD operations.",
+            technologies: ["Node.js", "Express", "MongoDB"],
+            projectType: "Backend",
+            imageUrl:
+              "https://images.unsplash.com/photo-1581090700227-1e8e1f7f7b1e",
+            liveDemoUrl: "",
+            githubRepo: "https://github.com/you/task-manager-api",
+            status: "Completed",
+            completionPercentage: "100%",
+            createdDate: new Date().toISOString(),
+          },
+          {
+            id: 5,
+            projectHeader: "Weather App",
+            projectDetails:
+              "A frontend app that shows real-time weather using a public weather API.",
+            technologies: ["React", "Tailwind", "Axios"],
+            projectType: "Frontend",
+            imageUrl:
+              "https://images.unsplash.com/photo-1501973801540-537f08ccae7b",
+            liveDemoUrl: "https://weatherapp.example.com",
+            githubRepo: "https://github.com/you/weather-app",
+            status: "Completed",
+            completionPercentage: "100%",
+            createdDate: new Date().toISOString(),
+          },
+  
         ]);
       })
       .finally(() => {
