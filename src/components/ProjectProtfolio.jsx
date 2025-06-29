@@ -130,17 +130,19 @@ const ProjectPortfolio = () => {
       {/* Section header */}
       <div className="flex justify-center my-5 lg:py-8">
         <div className="flex flex-col items-center">
-          <div className="flex items-center">
-            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+          <div className="flex items-center justify-center flex-wrap px-4">
+            <span className="hidden sm:inline-block flex-grow max-w-[100px] h-[2px] bg-[#1a1443]"></span>
+
             <motion.span
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 300 }}
-              className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md mx-3"
+              className="bg-[#1a1443] text-white text-base sm:text-lg md:text-xl font-semibold py-1 px-4 sm:px-6 rounded-md mx-2 my-2 text-center"
             >
               Project Portfolio
             </motion.span>
-            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+
+            <span className="hidden sm:inline-block flex-grow max-w-[100px] h-[2px] bg-[#1a1443]"></span>
           </div>
           <motion.p
             initial={{ opacity: 0, y: 10 }}

@@ -176,7 +176,7 @@ const Hero = () => {
 
             {/* Get Resume Button */}
             <motion.a
-              href="https://drive.google.com/file/d/1eyutpKFFhJ9X-qpQGKhUNnVRkB5Wer00/view?usp=sharing"
+              href="https://drive.google.com/file/d/1klK9ub579Ksjy86oPwOq2J56cp5H5JwI/view"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-full bg-[#1a1443] px-6 py-3 text-white font-medium hover:bg-[#25213b] transition-colors duration-300"

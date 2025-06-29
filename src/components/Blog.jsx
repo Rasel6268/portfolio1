@@ -15,7 +15,7 @@ const Blog = () => {
       readTime: "3 Min Read",
       likes: 20,
       comments: 2,
-      url: "https://dev.to/said7388/how-does-chatgpt-generate-human-like-text-4h07",
+      url: "",
       category: "AI",
       image: "https://images.unsplash.com/photo-1649255214972-2af107d9a26c"
     },
@@ -27,7 +27,7 @@ const Blog = () => {
       readTime: "2 Min Read",
       likes: 155,
       comments: 28,
-      url: "https://dev.to/said7388/build-an-awesome-github-developer-portfolio-54ka",
+      url: "",
       category: "Development",
       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71"
     },
@@ -39,7 +39,7 @@ const Blog = () => {
       readTime: "3 Min Read",
       likes: 7,
       comments: 0,
-      url: "https://dev.to/said7388/asynchronous-programming-in-javascript-4mep",
+      url: "",
       category: "JavaScript",
       image: "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a"
     },
@@ -51,7 +51,7 @@ const Blog = () => {
       readTime: "2 Min Read",
       likes: 5,
       comments: 0,
-      url: "https://dev.to/said7388/scop-in-javascript-1fjc",
+      url: "",
       category: "JavaScript",
       image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479"
     },
@@ -63,7 +63,7 @@ const Blog = () => {
       readTime: "5 Min Read",
       likes: 16,
       comments: 0,
-      url: "https://dev.to/said7388/git-cheatsheet-that-will-make-you-a-master-in-git-11l4",
+      url: "",
       category: "Tools",
       image: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2"
     },
@@ -75,7 +75,7 @@ const Blog = () => {
       readTime: "2 Min Read",
       likes: 7,
       comments: 0,
-      url: "https://dev.to/said7388/scop-in-javascript-with-example-2doe",
+      url: "",
       category: "JavaScript",
       image: "https://images.unsplash.com/photo-1542903660-eedba2cda473"
     }

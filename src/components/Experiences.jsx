@@ -294,7 +294,7 @@ const Experiences = () => {
                     }`}
                   >
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-violet-500 border-2 border-white"
+                      className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-violet-500 border-2 border-white hidden md:block"
                       style={{
                         left:
                           index % 2 === 0

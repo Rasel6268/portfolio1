@@ -7,7 +7,7 @@ const Navbar = () => {
             {/* Logo */}
             <div className="flex items-center">
               <a href="/" className="text-[#16f2b3] text-3xl font-bold">
-               WEB DEV WITH RASEL
+               RHA
               </a>
             </div>
 
