@@ -41,11 +41,10 @@ const Hero = () => {
   };
 
   const socialLinks = [
-    { icon: <FiGithub />, url: "https://github.com/said7388" },
-    { icon: <FiLinkedin />, url: "https://www.linkedin.com/in/abu-said-bd/" },
+    { icon: <FiGithub />, url: "https://github.com/Rasel6268" },
+    { icon: <FiLinkedin />, url: "https://www.linkedin.com/in/webdebwithrasel/" },
     { icon: <FiFacebook />, url: "https://www.facebook.com/abusaid.riyaz/" },
-    { icon: <FiCode />, url: "https://leetcode.com/said3812/" },
-    { icon: <FiTwitter />, url: "https://twitter.com/said7388" }
+    { icon: <FiTwitter />, url: "https://x.com/BMRasel88309067" }
   ];
 
   return (
