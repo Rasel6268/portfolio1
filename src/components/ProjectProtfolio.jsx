@@ -40,14 +40,14 @@ const ProjectPortfolio = () => {
         setProjectPro([
           {
             id: 1,
-            projectHeader: "E-commerce Platform",
+            projectHeader: "E-commerce Platform for Fashion",
             projectDetails:
               "A full-stack e-commerce application with cart functionality and payment integration.",
             technologies: ["React", "Node.js", "MongoDB", "Tailwind"],
             projectType: "Full Stack",
             imageUrl:
-              "https://images.unsplash.com/photo-1556740738-b6a63e27c4df",
-            liveDemoUrl: "https://example.com",
+              "https://i.ibb.co/SDLf983J/Screenshot-24.png",
+            liveDemoUrl: "https://ajpassignment.firebaseapp.com/",
             githubRepo: "https://github.com/you/ecommerce",
             status: "Completed",
             completionPercentage: "100%",
@@ -55,29 +55,29 @@ const ProjectPortfolio = () => {
           },
           {
             id: 2,
-            projectHeader: "Blog Website",
+            projectHeader: "Kids School management",
             projectDetails:
               "A blog platform where users can register, write, edit, and delete blog posts.",
             technologies: ["Next.js", "Express.js", "MongoDB", "Tailwind CSS"],
             projectType: "Full Stack",
             imageUrl:
-              "https://images.unsplash.com/photo-1584697964190-62d7e3f39f7b",
-            liveDemoUrl: "https://blogsite.example.com",
-            githubRepo: "https://github.com/you/blog-platform",
+              "https://i.ibb.co/bRQKHtWV/Screenshot-25.png",
+            liveDemoUrl: "https://rasel6268.github.io/B11-A2-Kids-School",
+            githubRepo: "https://github.com/Rasel6268/B11-A2-Kids-School",
             status: "Ongoing",
             completionPercentage: "80%",
             createdDate: new Date().toISOString(),
           },
           {
             id: 3,
-            projectHeader: "Portfolio Website",
+            projectHeader: "Doctor Appointment",
             projectDetails:
-              "Personal portfolio to showcase projects, skills, and contact info.",
+              "Through this website user can application for his appointment to the doctor",
             technologies: ["HTML", "CSS", "JavaScript"],
             projectType: "Frontend",
             imageUrl:
-              "https://images.unsplash.com/photo-1503264116251-35a269479413",
-            liveDemoUrl: "https://youportfolio.com",
+              "https://i.ibb.co/PvMcLJCW/Screenshot-26.png",
+            liveDemoUrl: "https://doctorconnectappoint.netlify.app",
             githubRepo: "https://github.com/you/portfolio",
             status: "Completed",
             completionPercentage: "100%",

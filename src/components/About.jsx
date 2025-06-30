@@ -217,7 +217,7 @@ const About = () => {
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.05 }}
-                  className="flex items-center px-3 py-1 bg-[#1a1443] rounded-full text-sm text-violet-200 border border-[#2a1a6e]"
+                  className="flex items-center px-3 py-1 bg-[#1a1443] rounded-full text-sm text-violet-200 border border-[#2a1a6e] cursor-pointer"
                 >
                   {trait.icon}
                   {trait.text}
@@ -255,7 +255,7 @@ const About = () => {
               transition={{ delay: 0.5 }}
               whileHover={{ scale: 1.1 }}
             >
-              <span className="font-bold">Open to Work</span>
+              <span className="font-bold cursor-pointer">Open to Work</span>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -353,7 +353,7 @@ const About = () => {
               {technologies.map((tech, index) => (
                 <motion.div
                   key={tech.name}
-                  className={`flex items-center justify-center py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 cursor-default border-2 ${statusColors[tech.status]}`}
+                  className={`flex items-center justify-center py-3 px-4 rounded-lg text-sm font-medium transition-all duration-300 cursor-default border-2 ${statusColors[tech.status]} cursor-pointer`}
                   whileHover={{ y: -5, scale: 1.05 }}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}

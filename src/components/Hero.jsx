@@ -155,7 +155,7 @@ const Hero = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <button className="relative overflow-hidden bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 rounded-full text-white font-medium group">
+              <button className="relative overflow-hidden bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 rounded-full text-white font-medium group cursor-pointer">
                 <span className="relative z-10 flex items-center gap-2">
                   <span>Contact me</span>
                   <svg
