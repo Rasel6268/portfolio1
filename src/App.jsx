@@ -1,12 +1,8 @@
 import "./App.css";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-
-
 import Projects from "./pages/Projects";
-import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 import Navbar from "./components/Navbar";
-
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experiences from "./components/Experiences";
@@ -31,7 +27,6 @@ function App() {
           <Projects></Projects> 
           <Educations></Educations>
           <ProjectProtfolio></ProjectProtfolio>
-          <Blog></Blog>
           <Contact></Contact>
           </div>
       </div>

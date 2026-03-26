@@ -54,21 +54,24 @@ const Projects = () => {
 
     {
       id: 2,
-      title: "E-Commerce Web App for Book Selling",
+      title: "GreenStoreBD - Full Stack eCommerce Platform",
       tools: [
-        "React",
+        "Next.js",
+        "React Query",
         "Tailwind CSS",
-        "Google Maps",
-        "React Router",
         "Firebase Authentication",
         "MongoDB",
         "Axios",
         "Express.js",
         "Node.js",
+        "Cloudinary",
+        "SSLCommerz",
+        "Nginx",
+        "PM2",
       ],
       role: "Full Stack Developer",
       description:
-        "I designed and developed a full-stack e-commerce web application for a book marketplace. The platform allows users to register, log in with Firebase Authentication, browse books, and list their own books for sale. I implemented a dynamic location-based system using Google Maps, and users can search for books based on location. The backend was built with Node.js and Express, and MongoDB was used to store product and user data. The app features secure route protection, responsive UI with Tailwind CSS, and real-time data updates.",
+        "GreenStoreBD is a full-featured eCommerce platform designed for both wholesale and retail customers in Bangladesh. The platform enables users to browse and purchase products imported directly from China with a smooth and secure shopping experience. I developed the frontend using Next.js with Turbopack for high performance and SEO optimization, while the backend was built with Node.js and Express.js."
     },
 
     {
