@@ -40,32 +40,52 @@ const ProjectPortfolio = () => {
         setProjectPro([
           {
             id: 1,
-            projectHeader: "E-commerce Platform for Fashion",
+            projectHeader: "Raipur Club - Community Management Platform",
             projectDetails:
-              "A full-stack e-commerce application with cart functionality and payment integration.",
-            technologies: ["React", "Node.js", "MongoDB", "Tailwind"],
+              "A full-stack community management platform featuring member registration, digital membership cards, event management, donation system, administrative dashboard, and responsive design for seamless user experience.",
+            technologies: [
+              "Next.js",
+              "React",
+              "Node.js",
+              "Express.js",
+              "MongoDB",
+              "Authentication",
+              "Tailwind CSS",
+              "Cloudinary",
+            ],
             projectType: "Full Stack",
             imageUrl:
-              "https://i.ibb.co/SDLf983J/Screenshot-24.png",
-            liveDemoUrl: "https://ajpassignment.firebaseapp.com/",
-            githubRepo: "https://github.com/you/ecommerce",
-            status: "Completed",
-            completionPercentage: "100%",
+              "https://res.cloudinary.com/doumlnejx/image/upload/v1785243832/Screenshot_2026-07-28_175128_pdmabo.png",
+            liveDemoUrl: "https://www.raipurclub.com",
+            githubRepo: "https://github.com/yourusername/raipurclub",
+            status: "In Progress",
+            completionPercentage: "30%",
             createdDate: new Date().toISOString(),
           },
           {
             id: 2,
-            projectHeader: "Kids School management",
+            projectHeader:
+              "Discount Store BD - E-commerce Platform",
             projectDetails:
-              "A blog platform where users can register, write, edit, and delete blog posts.",
-            technologies: ["Next.js", "Express.js", "MongoDB", "Tailwind CSS"],
+              "A modern full-stack e-commerce platform for premium leather products, fashion accessories, and lifestyle items. The application features user authentication, product catalog, category management, shopping cart, wishlist, secure checkout, discount campaigns, order tracking, responsive design, and an advanced admin dashboard for inventory and order management.",
+            technologies: [
+              "Next.js",
+              "React",
+              "Node.js",
+              "Express.js",
+              "MongoDB",
+              "Firebase Authentication",
+              "Tailwind CSS",
+              "TanStack Query",
+              "Cloudinary",
+              "JWT",
+            ],
             projectType: "Full Stack",
-            imageUrl:
-              "https://i.ibb.co/bRQKHtWV/Screenshot-25.png",
-            liveDemoUrl: "https://rasel6268.github.io/B11-A2-Kids-School",
-            githubRepo: "https://github.com/Rasel6268/B11-A2-Kids-School",
-            status: "Ongoing",
-            completionPercentage: "80%",
+            imageUrl: "https://res.cloudinary.com/doumlnejx/image/upload/v1785244323/Screenshot_2026-07-28_191045_nyjtlv.png",
+            liveDemoUrl: "https://discountstorebd.com/",
+            githubRepo: "https://github.com/yourusername/discountstorebd",
+            status: "Completed",
+            completionPercentage: "100%",
             createdDate: new Date().toISOString(),
           },
           {
@@ -75,8 +95,7 @@ const ProjectPortfolio = () => {
               "Through this website user can application for his appointment to the doctor",
             technologies: ["HTML", "CSS", "JavaScript"],
             projectType: "Frontend",
-            imageUrl:
-              "https://i.ibb.co/PvMcLJCW/Screenshot-26.png",
+            imageUrl: "https://i.ibb.co/PvMcLJCW/Screenshot-26.png",
             liveDemoUrl: "https://doctorconnectappoint.netlify.app",
             githubRepo: "https://github.com/you/portfolio",
             status: "Completed",
@@ -113,7 +132,6 @@ const ProjectPortfolio = () => {
             completionPercentage: "100%",
             createdDate: new Date().toISOString(),
           },
-  
         ]);
       })
       .finally(() => {
