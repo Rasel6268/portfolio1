@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
+import api from '../../api/api';
 import { toast } from 'react-toastify';
 import { useLoaderData } from 'react-router';
 
 const UpdateProject = () => {
-    const { data: projectData } = useLoaderData();
+    const loaderData = useLoaderData();
+    const projectData = loaderData?.data;
     const { register, handleSubmit, formState: { errors }, reset } = useForm();
     const [status, setStatus] = useState(projectData?.status || '');
     const [completionPercentage, setCompletionPercentage] = useState(projectData?.completionPercentage || '');
@@ -14,8 +15,8 @@ const UpdateProject = () => {
     const statusOptions = ['Active', 'In Progress', 'Completed'];
     const projectTypeOptions = ['Frontend', 'Backend', 'Full Stack'];
     const percentageOptions = {
-         'Active': ["Planning"],
-        'In Progress': ['10%', '20%', '25%', '30%', '50%', '60', '65', '75%', "80%"],
+        'Active': ["Planning (5%)"],
+        'In Progress': ['10%', '20%', '25%', '30%', '50%', '60%', '65%', '75%', "80%"],
         'Completed': ['100%']
     };
 
@@ -45,21 +46,28 @@ const UpdateProject = () => {
         };
 
         try {
-            // Update the endpoint and method for update operation
-            const res = await axios.put(`http://localhost:3000/project_update/${projectData._id}`, formData);
-            console.log(res)
+            await api.put(`/project_update/${projectData?._id}`, formData);
 
             toast.success("Project updated successfully!", {
                 position: "top-right",
                 autoClose: 3000,
             });
-        } catch (error) {
+        } catch {
             toast.error("Something went wrong. Try again.", {
                 position: "top-right",
                 autoClose: 3000,
             });
         }
     };
+
+    if (!projectData) {
+        return (
+            <div className="max-w-4xl mx-auto p-8 my-10 bg-white rounded-lg shadow-md text-center">
+                <h2 className="text-2xl font-bold text-gray-800 mb-4">Project Not Found</h2>
+                <p className="text-gray-600 mb-4">Unable to load project data or server is currently offline.</p>
+            </div>
+        );
+    }
 
     return (
         <div className="max-w-4xl mx-auto p-8 my-10 bg-white rounded-lg shadow-md">
@@ -167,7 +175,7 @@ const UpdateProject = () => {
                                 key={option}
                                 type="button"
                                 onClick={() => setStatus(option)}
-                                className={`py-3 px-4 rounded-md border text-sm ${status === option
+                                className={`py-3 px-4 rounded-md border text-sm cursor-pointer ${status === option
                                     ? 'bg-blue-100 border-blue-500 text-blue-700'
                                     : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                                     }`}
@@ -193,7 +201,7 @@ const UpdateProject = () => {
                                     key={percent}
                                     type="button"
                                     onClick={() => setCompletionPercentage(percent)}
-                                    className={`py-3 px-4 rounded-md border text-sm ${completionPercentage === percent
+                                    className={`py-3 px-4 rounded-md border text-sm cursor-pointer ${completionPercentage === percent
                                         ? 'bg-blue-100 border-blue-500 text-blue-700'
                                         : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                                         }`}
@@ -241,7 +249,7 @@ const UpdateProject = () => {
                 <div className="pt-6">
                     <button
                         type="submit"
-                        className="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-lg font-medium"
+                        className="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-lg font-medium cursor-pointer"
                     >
                         Update Project
                     </button>

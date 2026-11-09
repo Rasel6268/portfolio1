@@ -1,6 +1,6 @@
-import axios from 'axios';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import api from '../../api/api';
 import { FiCode, FiGitBranch, FiCpu, FiTag, FiAlertTriangle, FiImage, FiLink } from 'react-icons/fi';
 import { toast } from 'react-toastify';
 
@@ -32,12 +32,12 @@ const Blogs = () => {
     };
     console.log('Submitting:', finalData);
     // Add your API call here
-    axios.post("http://localhost:3000/add-blog",finalData)
+    api.post("/add-blog", finalData)
     .then(()=> {
-        toast.success("Blog Create successfully!")
+        toast.success("Blog created successfully!")
     })
     .catch(err=> {
-        toast.error(err.message)
+        toast.error(err.message || "Failed to create blog")
     })
   };
 

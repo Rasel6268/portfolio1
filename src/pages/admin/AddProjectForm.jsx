@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { api } from '../../api/api';
-import axios from 'axios';
+import api from '../../api/api';
 import { toast } from 'react-toastify';
 
 const AddProjectForm = () => {
@@ -19,34 +18,27 @@ const AddProjectForm = () => {
   };
 
   const onSubmit = async (data) => {
-    const date = new Date().toLocaleString()
+    const date = new Date().toLocaleString();
     const formData = {
       ...data,
       status,
       completionPercentage: status === 'Completed' ? '100%' : completionPercentage,
       technologies: technologies.split(',').map(tech => tech.trim()).filter(tech => tech),
+      createdDate: date,
     };
-    formData.createdDate = date
 
     try {
-      const res = await axios.post("http://localhost:3000/add-project", formData);
-
-
+      await api.post("/add-project", formData);
       toast.success("Project added successfully!", {
         position: "top-right",
         autoClose: 3000,
       });
-
-      // Optional: Reset form or state if needed
-    } catch (error) {
-      ;
-
+    } catch {
       toast.error("Something went wrong. Try again.", {
         position: "top-right",
         autoClose: 3000,
       });
     }
-    console.log('Form submitted:', formData);
   };
 
   return (
@@ -156,9 +148,9 @@ const AddProjectForm = () => {
                 key={option}
                 type="button"
                 onClick={() => setStatus(option)}
-                className={`py-3 px-4 rounded-md border text-sm ${status === option
-                    ? 'bg-blue-100 border-blue-500 text-blue-700'
-                    : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                className={`py-3 px-4 rounded-md border text-sm cursor-pointer ${status === option
+                  ? 'bg-blue-100 border-blue-500 text-blue-700'
+                  : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                   }`}
               >
                 {option}
@@ -182,9 +174,9 @@ const AddProjectForm = () => {
                   key={percent}
                   type="button"
                   onClick={() => setCompletionPercentage(percent)}
-                  className={`py-3 px-4 rounded-md border text-sm ${completionPercentage === percent
-                      ? 'bg-blue-100 border-blue-500 text-blue-700'
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                  className={`py-3 px-4 rounded-md border text-sm cursor-pointer ${completionPercentage === percent
+                    ? 'bg-blue-100 border-blue-500 text-blue-700'
+                    : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
                     }`}
                 >
                   {percent}
@@ -230,7 +222,7 @@ const AddProjectForm = () => {
         <div className="pt-6">
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-lg font-medium"
+            className="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 text-lg font-medium cursor-pointer"
           >
             Add Project
           </button>
@@ -241,7 +233,3 @@ const AddProjectForm = () => {
 };
 
 export default AddProjectForm;
-
-
-
-

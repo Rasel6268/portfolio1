@@ -48,7 +48,6 @@ const Educations = () => {
       ],
       link: "https://www.facebook.com/profile.php?id=61561215908152",
     },
-
     {
       id: 3,
       degree: "Secondary School Certificate (SSC)",
@@ -89,12 +88,13 @@ const Educations = () => {
   };
 
   return (
-    <div
+    <section
       id="education"
-      className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
+      className="relative z-40 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-20"
+      aria-label="Education"
     >
       {/* Background effect */}
-      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20"></div>
+      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none"></div>
 
       {/* Section divider */}
       <div className="flex justify-center -translate-y-[1px]">
@@ -112,7 +112,7 @@ const Educations = () => {
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 300 }}
-              className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md mx-3"
+              className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md mx-3 font-semibold"
             >
               Education
             </motion.span>
@@ -122,7 +122,7 @@ const Educations = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-4 text-gray-400 text-center max-w-2xl"
+            className="mt-4 text-gray-400 text-center max-w-2xl px-4"
           >
             My academic journey and qualifications
           </motion.p>
@@ -143,12 +143,12 @@ const Educations = () => {
             variants={item}
           >
             <div className="w-full h-full">
-              <div className="w-[95%]">
+              <div className="w-[95%] mx-auto">
                 <DotLottieReact
-                  src="https://lottie.host/0dee8081-f866-4b63-835c-f6ed57bbb1cf/5tYvQe3QjI.lottie"
+                  src="/development.lottie"
                   loop
                   autoplay
-                  style={{ width: "100%", maxWidth: "600px" }}
+                  style={{ width: "100%", maxWidth: "600px", minHeight: "300px" }}
                 />
               </div>
             </div>
@@ -161,36 +161,35 @@ const Educations = () => {
                 key={edu.id}
                 variants={item}
                 whileHover={{ y: -5 }}
-                className={`border border-[#2a2e5a] transition-all duration-300 relative bg-[#101123] text-gray-200 rounded-xl overflow-hidden ${
-                  expandedEducation === edu.id
-                    ? "border-violet-500"
+                className={`border border-[#2a2e5a] transition-all duration-300 relative bg-[#101123] text-gray-200 rounded-xl overflow-hidden ${expandedEducation === edu.id
+                    ? "border-violet-500 shadow-lg shadow-violet-500/10"
                     : "hover:border-violet-400"
-                }`}
+                  }`}
               >
-                <div className="glows"></div>
-                <div className="p-4 relative">
+                <div className="p-4 sm:p-5 relative">
                   {/* Background blur effect */}
                   <img
-                    alt="blur effect"
+                    alt=""
+                    aria-hidden="true"
                     loading="lazy"
                     width="1080"
                     height="200"
                     decoding="async"
-                    className="absolute bottom-0 left-0 w-full h-full object-cover opacity-20 -z-10"
+                    className="absolute bottom-0 left-0 w-full h-full object-cover opacity-20 -z-10 pointer-events-none"
                     src="/blur-23.svg"
                   />
 
                   {/* Education header */}
-                  <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-6">
-                      <div className="text-violet-500">
-                        <FiBook size={28} />
+                  <div className="flex justify-between items-start gap-3">
+                    <div className="flex items-center gap-4 sm:gap-6">
+                      <div className="text-violet-500 p-2 bg-[#1a1443] rounded-lg">
+                        <FiBook size={24} aria-hidden="true" />
                       </div>
                       <div>
-                        <p className="text-lg sm:text-xl font-medium">
+                        <h3 className="text-lg sm:text-xl font-medium text-white">
                           {edu.degree}
-                        </p>
-                        <p className="text-sm sm:text-base text-[#16f2b3]">
+                        </h3>
+                        <p className="text-sm sm:text-base text-[#16f2b3] mt-0.5">
                           {edu.institution}
                         </p>
                         <p className="text-xs text-gray-400 mt-1">
@@ -199,8 +198,11 @@ const Educations = () => {
                       </div>
                     </div>
                     <button
+                      type="button"
                       onClick={() => toggleEducation(edu.id)}
-                      className="text-violet-400 hover:text-violet-300 transition-colors"
+                      className="text-violet-400 hover:text-violet-300 p-2 rounded-lg hover:bg-[#1a1443] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 cursor-pointer"
+                      aria-label={expandedEducation === edu.id ? `Collapse details for ${edu.degree}` : `Expand details for ${edu.degree}`}
+                      aria-expanded={expandedEducation === edu.id}
                     >
                       {expandedEducation === edu.id ? (
                         <FiChevronUp size={20} />
@@ -217,16 +219,16 @@ const Educations = () => {
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="mt-4 space-y-4"
+                      className="mt-4 space-y-4 pt-3 border-t border-[#1e2348]"
                     >
                       {/* Description */}
                       <div>
                         <h4 className="text-sm font-semibold text-violet-300 mb-2">
                           Details:
                         </h4>
-                        <ul className="list-disc pl-5 space-y-1 text-sm">
-                          {edu.description.map((item, i) => (
-                            <li key={i}>{item}</li>
+                        <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-300">
+                          {edu.description.map((descItem, i) => (
+                            <li key={i}>{descItem}</li>
                           ))}
                         </ul>
                       </div>
@@ -234,9 +236,9 @@ const Educations = () => {
                       {/* Achievements */}
                       <div>
                         <h4 className="text-sm font-semibold text-violet-300 mb-2 flex items-center gap-2">
-                          <FiAward /> Achievements:
+                          <FiAward aria-hidden="true" /> Achievements:
                         </h4>
-                        <ul className="list-disc pl-5 space-y-1 text-sm">
+                        <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-300">
                           {edu.achievements.map((achievement, i) => (
                             <li key={i}>{achievement}</li>
                           ))}
@@ -249,9 +251,10 @@ const Educations = () => {
                           href={edu.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center text-sm text-violet-400 hover:text-violet-300 transition-colors"
+                          className="inline-flex items-center text-sm text-violet-400 hover:text-violet-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded"
+                          aria-label={`Visit ${edu.institution} website`}
                         >
-                          Visit institution <FiExternalLink className="ml-1" />
+                          Visit institution <FiExternalLink className="ml-1" aria-hidden="true" />
                         </a>
                       </div>
                     </motion.div>
@@ -262,7 +265,7 @@ const Educations = () => {
           </motion.div>
         </motion.div>
 
-        {/* Additional timeline visualization */}
+        {/* Education Timeline */}
         <motion.div
           className="mt-16 px-4 max-w-4xl mx-auto"
           initial={{ opacity: 0 }}
@@ -275,38 +278,31 @@ const Educations = () => {
           </h3>
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 h-full w-0.5 bg-gradient-to-b from-violet-500 to-pink-500 -translate-x-1/2"></div>
+            <div className="absolute left-1/2 h-full w-0.5 bg-gradient-to-b from-violet-500 to-pink-500 -translate-x-1/2 hidden md:block"></div>
 
             {/* Timeline items */}
             <div className="space-y-8">
               {educations.map((edu, index) => (
                 <motion.div
                   key={edu.id}
-                  className={`relative flex ${
-                    index % 2 === 0 ? "justify-start" : "justify-end"
-                  }`}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                  className={`relative flex flex-col md:flex-row ${index % 2 === 0 ? "md:justify-start" : "md:justify-end"
+                    }`}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 * index }}
                   viewport={{ once: true }}
                 >
                   <div
-                    className={`w-full max-w-md p-4 rounded-lg border border-[#2a2e5a] bg-[#101123] ${
-                      index % 2 === 0 ? "mr-8" : "ml-8"
-                    }`}
+                    className={`w-full md:max-w-md p-4 rounded-lg border border-[#2a2e5a] bg-[#101123] ${index % 2 === 0 ? "md:mr-8" : "md:ml-8"
+                      }`}
                   >
                     <div
                       className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-violet-500 border-2 border-white hidden md:block"
                       style={{
-                        left:
-                          index % 2 === 0
-                            ? "calc(50% - 2px)"
-                            : "calc(50% - 14px)",
-                        transform:
-                          index % 2 === 0
-                            ? "translateX(-50%)"
-                            : "translateX(-50%)",
+                        left: "50%",
+                        transform: "translateX(-50%)",
                       }}
+                      aria-hidden="true"
                     ></div>
                     <h4 className="text-lg font-bold text-white">
                       {edu.degree}
@@ -320,7 +316,7 @@ const Educations = () => {
           </div>
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 

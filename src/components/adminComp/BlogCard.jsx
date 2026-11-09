@@ -1,7 +1,7 @@
 import React from 'react';
 import { FiClock, FiCode, FiTag, FiEye } from 'react-icons/fi';
 
-const BlogCard = ({blog}) => {
+const BlogCard = ({ blog }) => {
     return (
         <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
             {/* Featured Image */}
@@ -22,8 +22,8 @@ const BlogCard = ({blog}) => {
             <div className="p-6">
                 {/* Difficulty Level Badge */}
                 <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 ${blog.difficulty === 'beginner' ? 'bg-green-100 text-green-800' :
-                        blog.difficulty === 'intermediate' ? 'bg-blue-100 text-blue-800' :
-                            'bg-purple-100 text-purple-800'
+                    blog.difficulty === 'intermediate' ? 'bg-blue-100 text-blue-800' :
+                        'bg-purple-100 text-purple-800'
                     }`}>
                     {blog.difficulty}
                 </span>
@@ -35,7 +35,7 @@ const BlogCard = ({blog}) => {
 
                 {/* Excerpt */}
                 <p className="text-gray-600 mb-4 line-clamp-2">
-                    {blog.excerpt || blog.content.substring(0, 150) + '...'}
+                    {blog.excerpt || (blog.content ? blog.content.substring(0, 150) + '...' : '')}
                 </p>
 
                 {/* Tech Stack */}

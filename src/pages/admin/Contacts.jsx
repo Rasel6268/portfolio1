@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { FiEye, FiTrash2, FiChevronUp, FiChevronDown } from 'react-icons/fi';
+import { FiEye, FiChevronUp, FiChevronDown } from 'react-icons/fi';
+import api from '../../api/api';
 
 const Contacts = () => {
     const [contacts, setContacts] = useState([]);
@@ -12,23 +13,28 @@ const Contacts = () => {
     });
 
     useEffect(() => {
+        let isMounted = true;
         const fetchContacts = async () => {
             try {
-                const response = await fetch('http://localhost:3000/all_contact');
-                const data = await response.json();
-                // Sort by date (newest first) initially
-                const sortedData = data.sort((a, b) =>
-                    new Date(b.createdAt) - new Date(a.createdAt)
-                );
-                setContacts(sortedData);
+                const response = await api.get('/all_contact');
+                const data = response.data;
+                if (isMounted && Array.isArray(data)) {
+                    const sortedData = data.sort((a, b) =>
+                        new Date(b.createdAt) - new Date(a.createdAt)
+                    );
+                    setContacts(sortedData);
+                }
             } catch (error) {
                 console.error('Error fetching contacts:', error);
             } finally {
-                setIsLoading(false);
+                if (isMounted) setIsLoading(false);
             }
         };
 
         fetchContacts();
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     const handleSort = (key) => {
@@ -63,12 +69,13 @@ const Contacts = () => {
         setIsModalOpen(true);
     };
 
-
     const truncateMessage = (message) => {
+        if (!message) return '';
         return message.length > 20 ? `${message.substring(0, 20)}...` : message;
     };
 
     const formatDate = (dateString) => {
+        if (!dateString) return 'N/A';
         const options = { year: 'numeric', month: 'short', day: 'numeric' };
         return new Date(dateString).toLocaleDateString(undefined, options);
     };
@@ -83,7 +90,7 @@ const Contacts = () => {
 
     return (
         <div className="container mx-auto px-4 py-8">
-            <h1 className="text-2xl font-bold mb-6 text-gray-100">Contact Messages</h1>
+            <h1 className="text-2xl font-bold mb-6 text-gray-800">Contact Messages</h1>
 
             <div className="bg-white shadow-md rounded-lg overflow-hidden">
                 <table className="min-w-full divide-y divide-gray-200">
@@ -92,7 +99,6 @@ const Contacts = () => {
                             <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                                 #
                             </th>
-
                             <th
                                 className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
                                 onClick={() => handleSort('name')}
@@ -118,44 +124,44 @@ const Contacts = () => {
                     </thead>
                     <tbody className="bg-white divide-y divide-gray-200">
                         {contacts.length > 0 ? (
-                            contacts.map((contact,index) => (
-                                <tr key={contact._id} className="hover:bg-gray-50">
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                        {index + 1}
-                                    </td>
-                                    
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                                        {contact.name}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        {contact.email}
-                                    </td>
-                                    <td className="px-6 py-4 text-sm text-gray-500">
-                                        {truncateMessage(contact.message)}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                        {formatDate(contact.createdAt)}
-                                    </td>
-                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <button
-                                            onClick={() => handleViewDetails(contact)}
-                                            className="text-blue-600 hover:text-blue-900 mr-3"
-                                            title="View details"
-                                        >
-                                            <FiEye className="inline" />
-                                        </button>
+                            contacts.map((contact, index) => (
+                                    <tr key={contact._id || index} className="hover:bg-gray-50">
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            {index + 1}
+                                        </td>
 
-                                    </td>
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="5" className="px-6 py-4 text-center text-sm text-gray-500">
-                                    No contact messages found
-                                </td>
-                            </tr>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                            {contact.name}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            {contact.email}
+                                        </td>
+                                        <td className="px-6 py-4 text-sm text-gray-500">
+                                            {truncateMessage(contact.message)}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                            {formatDate(contact.createdAt)}
+                                        </td>
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button
+                                                onClick={() => handleViewDetails(contact)}
+                                                className="text-blue-600 hover:text-blue-900 mr-3 cursor-pointer"
+                                                title="View details"
+                                                aria-label={`View details for ${contact.name}`}
+                                            >
+                                                <FiEye className="inline" />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    ))
+                                    ) : (
+                                    <tr>
+                                            <td colSpan="6" className="px-6 py-4 text-center text-sm text-gray-500">
+                                                No contact messages found
+                                            </td>
+                                    </tr>
                         )}
-                    </tbody>
+                                </tbody>
                 </table>
             </div>
 
@@ -168,7 +174,7 @@ const Contacts = () => {
                                 <h3 className="text-lg font-medium text-gray-900">Message Details</h3>
                                 <button
                                     onClick={() => setIsModalOpen(false)}
-                                    className="text-gray-400 hover:text-gray-500"
+                                    className="text-gray-400 hover:text-gray-500 cursor-pointer"
                                 >
                                     <span className="sr-only">Close</span>
                                     <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -210,7 +216,7 @@ const Contacts = () => {
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+                                    className="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 cursor-pointer"
                                 >
                                     Close
                                 </button>

@@ -1,11 +1,2 @@
-import React from 'react';
-
-const Register = () => {
-    return (
-        <div>
-            <h1>this is register</h1>
-        </div>
-    );
-};
-
-export default Register;
+import AuthCard from "./admin/AuthCard";
+export default AuthCard;

@@ -51,7 +51,7 @@ const PortfolioDashboard = () => {
                         <div className="bg-white shadow-sm rounded-lg border border-gray-100 overflow-hidden">
                             <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
                                 <h2 className="font-semibold text-lg text-gray-900">Recent Projects</h2>
-                                <button className="text-sm text-blue-600 hover:text-blue-500">View All</button>
+                                <Link to="/admin/all-project" className="text-sm text-blue-600 hover:text-blue-500">View All</Link>
                             </div>
                             <div className="divide-y divide-gray-100">
                                 {recentProjects.map((project, index) => (
@@ -64,8 +64,8 @@ const PortfolioDashboard = () => {
                                                 </p>
                                             </div>
                                             <span className={`px-2 py-1 text-xs rounded-full ${project.status === "Completed" ? "bg-green-100 text-green-800" :
-                                                    project.status === "Active" ? "bg-blue-100 text-blue-800" :
-                                                        "bg-yellow-100 text-yellow-800"
+                                                project.status === "Active" ? "bg-blue-100 text-blue-800" :
+                                                    "bg-yellow-100 text-yellow-800"
                                                 }`}>
                                                 {project.status}
                                             </span>
@@ -87,106 +87,106 @@ const PortfolioDashboard = () => {
 
                         {/* Quick Actions */}
                         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <button className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors flex items-center">
-                                <div className="bg-blue-100 p-3 rounded-full mr-4">
-                                    <FiFileText className="h-5 w-5 text-blue-600" />
-                                </div>
-                                <div>
-                                    <Link to='/admin/add-project' className="font-medium text-gray-900">Add New Project</Link>
-                                    <p className="text-sm text-gray-500">Showcase your latest work</p>
-                                </div>
-                            </button>
-                            <button className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors flex items-center">
+                                <Link to='/admin/add-project' className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors flex items-center">
+                                    <div className="bg-blue-100 p-3 rounded-full mr-4">
+                                        <FiFileText className="h-5 w-5 text-blue-600" />
+                                    </div>
+                                    <div>
+                                        <span className="font-medium text-gray-900 block">Add New Project</span>
+                                        <p className="text-sm text-gray-500">Showcase your latest work</p>
+                                    </div>
+                            </Link>
+                            <Link to='/admin/add-blogs' className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors flex items-center">
                                 <div className="bg-purple-100 p-3 rounded-full mr-4">
                                     <FiSettings className="h-5 w-5 text-purple-600" />
                                 </div>
                                 <div>
-                                    <h3 className="font-medium text-gray-900">Add Blog</h3>
-                                    <p className="text-sm text-gray-500">Update your theme and layout</p>
+                                    <span className="font-medium text-gray-900 block">Add Blog</span>
+                                    <p className="text-sm text-gray-500">Publish technical articles</p>
                                 </div>
-                            </button>
+                        </Link>
+                    </div>
+                </div>
+
+                {/* Messages & Activity */}
+                <div>
+                    {/* Messages */}
+                    <div className="bg-white shadow-sm rounded-lg border border-gray-100 overflow-hidden mb-6">
+                        <div className="px-6 py-4 border-b border-gray-100">
+                            <h2 className="font-semibold text-lg text-gray-900">Recent Messages</h2>
+                        </div>
+                        <div className="divide-y divide-gray-100">
+                            {recentMessages.map((message, index) => (
+                                <div key={index} className={`px-6 py-4 ${!message.read ? "bg-blue-50" : ""}`}>
+                                    <div className="flex items-start">
+                                        <div className={`h-2 w-2 rounded-full mt-2 mr-3 ${!message.read ? "bg-blue-500" : "bg-transparent"}`}></div>
+                                        <div className="flex-1">
+                                            <h3 className="font-medium text-gray-900">{message.name}</h3>
+                                            <p className="text-sm text-gray-500 mt-1 truncate">{message.message}</p>
+                                            <p className="text-xs text-gray-400 mt-1">{message.time}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <div className="px-6 py-3 border-t border-gray-100 text-center">
+                            <Link to="/admin/contact" className="text-sm text-blue-600 hover:text-blue-500">View All Messages</Link>
                         </div>
                     </div>
 
-                    {/* Messages & Activity */}
-                    <div>
-                        {/* Messages */}
-                        <div className="bg-white shadow-sm rounded-lg border border-gray-100 overflow-hidden mb-6">
-                            <div className="px-6 py-4 border-b border-gray-100">
-                                <h2 className="font-semibold text-lg text-gray-900">Recent Messages</h2>
-                            </div>
-                            <div className="divide-y divide-gray-100">
-                                {recentMessages.map((message, index) => (
-                                    <div key={index} className={`px-6 py-4 ${!message.read ? "bg-blue-50" : ""}`}>
-                                        <div className="flex items-start">
-                                            <div className={`h-2 w-2 rounded-full mt-2 mr-3 ${!message.read ? "bg-blue-500" : "bg-transparent"}`}></div>
-                                            <div className="flex-1">
-                                                <h3 className="font-medium text-gray-900">{message.name}</h3>
-                                                <p className="text-sm text-gray-500 mt-1 truncate">{message.message}</p>
-                                                <p className="text-xs text-gray-400 mt-1">{message.time}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="px-6 py-3 border-t border-gray-100 text-center">
-                                <button className="text-sm text-blue-600 hover:text-blue-500">View All Messages</button>
-                            </div>
+                    {/* Activity Log */}
+                    <div className="bg-white shadow-sm rounded-lg border border-gray-100 overflow-hidden">
+                        <div className="px-6 py-4 border-b border-gray-100">
+                            <h2 className="font-semibold text-lg text-gray-900">Recent Activity</h2>
                         </div>
-
-                        {/* Activity Log */}
-                        <div className="bg-white shadow-sm rounded-lg border border-gray-100 overflow-hidden">
-                            <div className="px-6 py-4 border-b border-gray-100">
-                                <h2 className="font-semibold text-lg text-gray-900">Recent Activity</h2>
-                            </div>
-                            <div className="px-6 py-4">
-                                <div className="space-y-4">
-                                    <div className="flex">
-                                        <div className="flex-shrink-0 mr-3">
-                                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
-                                                <FiBriefcase className="h-4 w-4 text-blue-600" />
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <p className="text-sm text-gray-800">
-                                                You added <span className="font-medium">"Task Manager App"</span> to your portfolio
-                                            </p>
-                                            <p className="text-xs text-gray-500 mt-1">2 hours ago</p>
+                        <div className="px-6 py-4">
+                            <div className="space-y-4">
+                                <div className="flex">
+                                    <div className="flex-shrink-0 mr-3">
+                                        <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                            <FiBriefcase className="h-4 w-4 text-blue-600" />
                                         </div>
                                     </div>
-                                    <div className="flex">
-                                        <div className="flex-shrink-0 mr-3">
-                                            <div className="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
-                                                <FiUsers className="h-4 w-4 text-green-600" />
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <p className="text-sm text-gray-800">
-                                                <span className="font-medium">Sarah Johnson</span> viewed your profile
-                                            </p>
-                                            <p className="text-xs text-gray-500 mt-1">5 hours ago</p>
+                                    <div>
+                                        <p className="text-sm text-gray-800">
+                                            You added <span className="font-medium">"Task Manager App"</span> to your portfolio
+                                        </p>
+                                        <p className="text-xs text-gray-500 mt-1">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div className="flex">
+                                    <div className="flex-shrink-0 mr-3">
+                                        <div className="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                                            <FiUsers className="h-4 w-4 text-green-600" />
                                         </div>
                                     </div>
-                                    <div className="flex">
-                                        <div className="flex-shrink-0 mr-3">
-                                            <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center">
-                                                <FiMail className="h-4 w-4 text-purple-600" />
-                                            </div>
+                                    <div>
+                                        <p className="text-sm text-gray-800">
+                                            <span className="font-medium">Sarah Johnson</span> viewed your profile
+                                        </p>
+                                        <p className="text-xs text-gray-500 mt-1">5 hours ago</p>
+                                    </div>
+                                </div>
+                                <div className="flex">
+                                    <div className="flex-shrink-0 mr-3">
+                                        <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                            <FiMail className="h-4 w-4 text-purple-600" />
                                         </div>
-                                        <div>
-                                            <p className="text-sm text-gray-800">
-                                                You received a new message from <span className="font-medium">Michael Chen</span>
-                                            </p>
-                                            <p className="text-xs text-gray-500 mt-1">1 day ago</p>
-                                        </div>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-800">
+                                            You received a new message from <span className="font-medium">Michael Chen</span>
+                                        </p>
+                                        <p className="text-xs text-gray-500 mt-1">1 day ago</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </main>
         </div>
+            </main >
+        </div >
     );
 };
 

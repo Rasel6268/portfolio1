@@ -1,38 +1,7 @@
-import React, { useEffect, useRef } from "react";
-
-import { useScroll } from "framer-motion";
-import Lenis from "@studio-freight/lenis";
+import React from "react";
 import ProjectCard from "../components/ProjectCard/ProjectCard";
 
 const Projects = () => {
-  const container = useRef(null);
-  const lenisRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start start", "end end"],
-  });
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-    });
-
-    lenisRef.current = lenis;
-
-    const raf = (time) => {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    };
-
-    requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
-  }, []);
-
   const projects = [
     {
       id: 1,
@@ -51,7 +20,6 @@ const Projects = () => {
       description:
         "I worked on a Travelport-integrated travel booking web application using Nuxt.js. My role focused on improving the user experience by developing new features such as dynamic search filtering, responsive layouts, and seamless booking workflows. I also contributed to integrating Travelport's NDC API to fetch real-time flight data and present it in a user-friendly interface. Collaborated closely with backend developers to ensure API integration and performance optimization.",
     },
-
     {
       id: 2,
       title: "GreenStoreBD - Full Stack eCommerce Platform",
@@ -73,7 +41,6 @@ const Projects = () => {
       description:
         "GreenStoreBD is a full-featured eCommerce platform designed for both wholesale and retail customers in Bangladesh. The platform enables users to browse and purchase products imported directly from China with a smooth and secure shopping experience. I developed the frontend using Next.js with Turbopack for high performance and SEO optimization, while the backend was built with Node.js and Express.js."
     },
-
     {
       id: 3,
       title: "NGO Website for SITE Foundation",
@@ -91,7 +58,6 @@ const Projects = () => {
       description:
         "I developed a complete web application for the Science & Information Technology Foundation (SITE Foundation), a non-profit organization. The site includes dynamic content management, event announcements, member registration, and blog/article posting features. I built the frontend using React and Tailwind CSS, and handled routing with React Router. The backend was developed using Node.js, Express.js, and MongoDB, with JWT for authentication. Media uploads are handled via Cloudinary, and contact forms are powered by Nodemailer for direct communication.",
     },
-
     {
       id: 4,
       title: "IT Firm Website Development",
@@ -114,37 +80,37 @@ const Projects = () => {
   ];
 
   return (
-    <div id="projects" className="relative z-50 my-12 lg:my-24">
-      <div className="sticky top-10">
-        <div className="w-[80px] h-[80px] bg-violet-100 rounded-full absolute -top-3 left-0 translate-x-1/2 filter blur-3xl opacity-30"></div>
+        <section id="projects" className="relative z-30 my-12 lg:my-24 scroll-mt-24" aria-label="Featured Projects">
+          <div className="sticky top-10 z-20">
+            <div className="w-[80px] h-[80px] bg-violet-100 rounded-full absolute -top-3 left-0 translate-x-1/2 filter blur-3xl opacity-30 pointer-events-none"></div>
 
-        {/* Section title */}
-        <div className="flex items-center justify-start relative">
-          <span className="bg-[#1a1443] absolute left-0 w-fit text-white px-5 py-3 text-xl rounded-md">
-            PROJECTS
-          </span>
-          <span className="w-full h-[2px] bg-[#1a1443]"></span>
-        </div>
-      </div>
-
-      {/* Projects list */}
-      <div className="pt-24">
-        <div className="flex flex-col gap-6" ref={container}>
-          {projects.map((project, index) => (
-            <div className="box-border  mx-auto max-w-2xl flex items-center sticky top-0 justify-center rounded  transition-all duration-[0.5s]">
-              <ProjectCard
-                key={project.id}
-                project={project}
-                progress={scrollYProgress}
-                range={[index * 0.25, 1]}
-                targetScale={1 - (projects.length - index) * 0.05}
-                role={project.role}
-              />
+              {/* Section title */}
+              <div className="flex items-center justify-start relative">
+                <span className="bg-[#1a1443] absolute left-0 w-fit text-white px-5 py-3 text-xl rounded-md font-semibold border border-[#2a2e5a]">
+                  PROJECTS
+                </span>
+                <span className="w-full h-[2px] bg-[#1a1443]"></span>
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
+
+            {/* Projects list with smooth native stacking cards */}
+            <div className="pt-24 pb-12">
+              <div className="flex flex-col gap-8 max-w-2xl mx-auto">
+                {projects.map((project, index) => (
+                  <div
+                    key={project.id}
+                    className="box-border w-full flex items-center sticky justify-center rounded transition-all duration-300"
+                    style={{
+                      top: `calc(6.5rem + ${index * 1.25}rem)`,
+                      zIndex: index + 10,
+                    }}
+                  >
+                    <ProjectCard project={project} />
+                  </div>
+                  ))}
+              </div>
+            </div>
+    </section>
   );
 };
 

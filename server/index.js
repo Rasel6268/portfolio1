@@ -4,7 +4,6 @@ const cors = require('cors')
 require('dotenv').config()
 const port = process.env.PORT || 3000
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
-const { u } = require("framer-motion/m")
 
 
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@webdevwithraseldb.abql54r.mongodb.net/?retryWrites=true&w=majority&appName=WebDevWithRaselDB`;
@@ -72,29 +71,29 @@ async function run() {
             const doc = {
                 $set: data
             }
-            const updateData = await projectCollection.updateOne(filter,doc)
+            const updateData = await projectCollection.updateOne(filter, doc)
             console.log(updateData)
             res.send(updateData)
         })
 
         //add blog post
-        app.post("/add-blog",async(req,res)=>{
+        app.post("/add-blog", async (req, res) => {
             const data = req.body
             const blogResponse = await blogCollection.insertOne(data)
             res.send(blogResponse)
             console.log(blogResponse)
         })
-        app.get('/all-blogs',async(req,res)=>{
+        app.get('/all-blogs', async (req, res) => {
             const all_blogs = await blogCollection.find().toArray()
             res.send(all_blogs)
         })
-        app.post("/contact",async(req,res)=> {
+        app.post("/contact", async (req, res) => {
             const data = req.body
             const response = await contactCollection.insertOne(data)
             res.send(response)
-          
+
         })
-        app.get('/all_contact',async(req,res)=>{
+        app.get('/all_contact', async (req, res) => {
             const contact = await contactCollection.find().toArray()
             res.send(contact)
         })
