@@ -84,69 +84,57 @@ const Skills = () => {
     },
   ];
 
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+  return (
+    <section
+      id="skills"
+      className="relative z-20 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-24"
+      aria-label="Technical Skills"
+    >
+      <div
+        className="w-[220px] h-[220px] rounded-full absolute top-0 left-[42%] -translate-x-1/2 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(167, 139, 250, 0.18) 0%, rgba(167, 139, 250, 0) 70%)",
+        }}
+        aria-hidden="true"
+      />
 
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
-  };
+      <div className="flex justify-center -translate-y-[1px]">
+        <div className="w-3/4">
+          <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent w-full"></div>
+        </div>
+      </div>
 
-      return (
-      <section
-        id="skills"
-        className="relative z-40 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-20"
-        aria-label="Technical Skills"
+      <div className="flex justify-center my-5 lg:py-8">
+        <div className="flex items-center">
+          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold">
+            Skills
+          </span>
+          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
+        </div>
+      </div>
+
+      <motion.div
+        className="w-full my-8 py-4 overflow-hidden"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
       >
-        <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none"></div>
-
-        <div className="flex justify-center -translate-y-[1px]">
-          <div className="w-3/4">
-            <div className="h-[1px] bg-gradient-to-r from-transparent via-violet-500 to-transparent w-full"></div>
-          </div>
-        </div>
-
-        <div className="flex justify-center my-5 lg:py-8">
-          <div className="flex items-center">
-            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-            <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md font-semibold">
-              Skills
-            </span>
-            <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          </div>
-        </div>
-
-        <motion.div
-          className="w-full my-12 overflow-hidden"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          variants={container}
-        >
-          <Marquee speed={45} pauseOnHover gradient={false}>
-            {skills.map((skill) => (
-              <motion.div
-                key={skill.id}
-                className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-all duration-300 m-3 sm:m-5 rounded-lg group relative cursor-pointer"
-                whileHover={{ scale: 1.1 }}
-                variants={item}
-                data-tooltip-id="skill-tooltip"
-                data-tooltip-content={`${skill.name}\n${skill.experience}\n${skill.description}`}
-                data-tooltip-place="bottom"
-                tabIndex={0}
-                role="button"
-                aria-label={`${skill.name} - ${skill.experience}`}
-              >
-              <div
-                className="h-full w-full rounded-lg border border-[#1f223c] bg-[#11152c] shadow-none group-hover:border-violet-500 transition-all duration-300"
-              >
+        <Marquee speed={45} pauseOnHover gradient={false}>
+          {skills.map((skill) => (
+            <div
+              key={skill.id}
+              className="w-36 min-w-fit h-fit flex flex-col items-center justify-center transition-transform duration-200 hover:scale-105 m-3 sm:m-5 rounded-lg group relative cursor-pointer"
+              data-tooltip-id="skill-tooltip"
+              data-tooltip-content={`${skill.name}\n${skill.experience}\n${skill.description}`}
+              data-tooltip-place="bottom"
+              tabIndex={0}
+              role="button"
+              aria-label={`${skill.name} - ${skill.experience}`}
+            >
+              <div className="h-full w-full rounded-lg border border-[#1f223c] bg-[#11152c] shadow-none group-hover:border-violet-500 transition-colors duration-200">
                 <div className="flex -translate-y-[1px] justify-center">
                   <div className="w-3/4">
                     <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
@@ -166,33 +154,33 @@ const Skills = () => {
                   <p className="text-white text-sm sm:text-base font-medium">{skill.name}</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </Marquee>
-
-        {/* Unified, high-performance single tooltip instance */}
-        <Tooltip
-          id="skill-tooltip"
-          className="z-[9999] max-w-xs !bg-[#1a1443] !border !border-violet-500/50 !rounded-lg !text-white !shadow-xl !shadow-violet-500/20"
-          render={({ content }) => {
-            if (!content) return null;
-            const [name, experience, description] = content.split('\n');
-            return (
-              <div className="p-3">
-                <h4 className="font-bold text-lg text-violet-400">{name}</h4>
-                <div className="relative my-2">
-                  <span className="relative z-10 inline-block bg-gradient-to-r from-violet-600 to-violet-400 text-white text-xs px-2.5 py-1 rounded-md font-medium">
-                    {experience}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
-                  {description}
-                </p>
-              </div>
-            );
-          }}
-        />
       </motion.div>
+
+      {/* Unified tooltip rendered outside overflow-hidden so it never clips */}
+      <Tooltip
+        id="skill-tooltip"
+        className="z-[70] max-w-xs !bg-[#1a1443] !border !border-violet-500/50 !rounded-lg !text-white !shadow-xl !shadow-violet-500/20"
+        render={({ content }) => {
+          if (!content) return null;
+          const [name, experience, description] = content.split('\n');
+          return (
+            <div className="p-3">
+              <h4 className="font-bold text-lg text-violet-400">{name}</h4>
+              <div className="relative my-2">
+                <span className="relative z-10 inline-block bg-gradient-to-r from-violet-600 to-violet-400 text-white text-xs px-2.5 py-1 rounded-md font-medium">
+                  {experience}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+                {description}
+              </p>
+            </div>
+          );
+        }}
+      />
     </section>
   );
 };

@@ -1,9 +1,13 @@
 import React, { useState } from "react";
+import { Link, useLocation } from "react-router";
 import { FiHeart, FiMessageSquare, FiClock, FiArrowRight } from "react-icons/fi";
 import { motion } from "framer-motion";
+import { refreshSmoothScroll } from "../utils/scrollHelper";
 
 const Blog = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const location = useLocation();
+  const isBlogPage = location.pathname === "/blog" || location.pathname === "/blogs";
 
   const blogs = [
     {
@@ -102,14 +106,26 @@ const Blog = () => {
     show: { opacity: 1, y: 0 }
   };
 
+  const handleFilterChange = (category) => {
+    setActiveFilter(category);
+    requestAnimationFrame(refreshSmoothScroll);
+  };
+
   return (
     <section
       id="blogs"
-      className="relative z-40 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-20"
+      className="relative z-20 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-24"
       aria-label="Blog Articles"
     >
       {/* Background effect */}
-      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none" aria-hidden="true"></div>
+      <div
+        className="w-[220px] h-[220px] rounded-full absolute top-0 left-[42%] -translate-x-1/2 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(167, 139, 250, 0.18) 0%, rgba(167, 139, 250, 0) 70%)",
+        }}
+        aria-hidden="true"
+      />
 
       {/* Section divider */}
       <div className="flex justify-center -translate-y-[1px]">
@@ -123,20 +139,22 @@ const Blog = () => {
         <div className="flex flex-col items-center">
           <div className="flex items-center">
             <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-            <motion.span 
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              transition={{ type: 'spring', stiffness: 300 }}
+            <motion.span
+              initial={{ scale: 0.92, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ type: 'spring', stiffness: 280, damping: 24 }}
               className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md mx-3 font-semibold"
             >
               My Blogs
             </motion.span>
             <span className="w-24 h-[2px] bg-[#1a1443]"></span>
           </div>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ delay: 0.15 }}
             className="mt-4 text-gray-400 text-center max-w-2xl px-4"
           >
             Thoughts, tutorials and insights about web development and technology.
@@ -145,11 +163,12 @@ const Blog = () => {
       </div>
 
       {/* Filter buttons with motion */}
-      <motion.div 
+      <motion.div
         className="flex flex-wrap justify-center gap-3 mb-8 px-4"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.35 }}
       >
         {categories.map(category => (
           <motion.button
@@ -157,7 +176,7 @@ const Blog = () => {
             type="button"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => setActiveFilter(category)}
+            onClick={() => handleFilterChange(category)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
               activeFilter === category
                 ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-lg'
@@ -170,19 +189,20 @@ const Blog = () => {
       </motion.div>
 
       {/* Blogs grid */}
-      <motion.div 
+      <motion.div
         className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10 px-4"
         variants={container}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
+        viewport={{ once: true, amount: "some" }}
       >
         {filteredBlogs.map((blog) => (
           <motion.div
             key={blog.id}
             variants={item}
             whileHover={{ y: -5 }}
-            className="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-300 bg-[#1b203e] rounded-lg relative group overflow-hidden shadow-lg flex flex-col justify-between"
+            transition={{ duration: 0.2 }}
+            className="border border-[#1d293a] hover:border-[#464c6a] transition-[border-color,box-shadow] duration-200 bg-[#1b203e] rounded-lg relative group overflow-hidden shadow-lg flex flex-col justify-between"
           >
             <div>
               {/* Image with overlay */}
@@ -281,20 +301,21 @@ const Blog = () => {
       )}
 
       {/* View more button */}
-      {filteredBlogs.length > 0 && (
-        <motion.div 
+      {!isBlogPage && filteredBlogs.length > 0 && (
+        <motion.div
           className="flex justify-center mt-8 lg:mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.35 }}
         >
-          <a
-            className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 text-center text-sm font-semibold text-white hover:shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-            href="/blog"
+          <Link
+            className="flex items-center gap-1 hover:gap-3 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 py-3 text-center text-sm font-semibold text-white hover:shadow-lg transition-[gap,box-shadow] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            to="/blog"
           >
             <span>View All Articles</span>
             <FiArrowRight aria-hidden="true" />
-          </a>
+          </Link>
         </motion.div>
       )}
     </section>

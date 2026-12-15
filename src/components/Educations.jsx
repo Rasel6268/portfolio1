@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { motion, AnimatePresence } from "framer-motion";
+import ViewportLottie from "./ViewportLottie";
+import { refreshSmoothScroll } from "../utils/scrollHelper";
 import {
   FiBook,
   FiAward,
@@ -90,11 +91,18 @@ const Educations = () => {
   return (
     <section
       id="education"
-      className="relative z-40 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-20"
+      className="relative z-20 border-t my-12 lg:my-24 border-[#25213b] scroll-mt-24"
       aria-label="Education"
     >
       {/* Background effect */}
-      <div className="w-[100px] h-[100px] bg-violet-100 rounded-full absolute top-6 left-[42%] translate-x-1/2 filter blur-3xl opacity-20 pointer-events-none"></div>
+      <div
+        className="w-[220px] h-[220px] rounded-full absolute top-0 left-[42%] -translate-x-1/2 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(167, 139, 250, 0.18) 0%, rgba(167, 139, 250, 0) 70%)",
+        }}
+        aria-hidden="true"
+      />
 
       {/* Section divider */}
       <div className="flex justify-center -translate-y-[1px]">
@@ -109,9 +117,10 @@ const Educations = () => {
           <div className="flex items-center">
             <span className="w-24 h-[2px] bg-[#1a1443]"></span>
             <motion.span
-              initial={{ scale: 0.9 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 300 }}
+              initial={{ scale: 0.92, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
               className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md mx-3 font-semibold"
             >
               Education
@@ -120,8 +129,9 @@ const Educations = () => {
           </div>
           <motion.p
             initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ delay: 0.15 }}
             className="mt-4 text-gray-400 text-center max-w-2xl px-4"
           >
             My academic journey and qualifications
@@ -135,7 +145,7 @@ const Educations = () => {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: "some" }}
         >
           {/* Animation Section */}
           <motion.div
@@ -144,10 +154,8 @@ const Educations = () => {
           >
             <div className="w-full h-full">
               <div className="w-[95%] mx-auto">
-                <DotLottieReact
+                <ViewportLottie
                   src="/development.lottie"
-                  loop
-                  autoplay
                   style={{ width: "100%", maxWidth: "600px", minHeight: "300px" }}
                 />
               </div>
@@ -160,8 +168,9 @@ const Educations = () => {
               <motion.div
                 key={edu.id}
                 variants={item}
-                whileHover={{ y: -5 }}
-                className={`border border-[#2a2e5a] transition-all duration-300 relative bg-[#101123] text-gray-200 rounded-xl overflow-hidden ${expandedEducation === edu.id
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.2 }}
+                className={`border border-[#2a2e5a] transition-[border-color,box-shadow] duration-200 relative bg-[#101123] text-gray-200 rounded-xl overflow-hidden ${expandedEducation === edu.id
                     ? "border-violet-500 shadow-lg shadow-violet-500/10"
                     : "hover:border-violet-400"
                   }`}
@@ -213,52 +222,58 @@ const Educations = () => {
                   </div>
 
                   {/* Expanded content */}
-                  {expandedEducation === edu.id && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="mt-4 space-y-4 pt-3 border-t border-[#1e2348]"
-                    >
-                      {/* Description */}
-                      <div>
-                        <h4 className="text-sm font-semibold text-violet-300 mb-2">
-                          Details:
-                        </h4>
-                        <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-300">
-                          {edu.description.map((descItem, i) => (
-                            <li key={i}>{descItem}</li>
-                          ))}
-                        </ul>
-                      </div>
+                  <AnimatePresence initial={false}>
+                    {expandedEducation === edu.id && (
+                      <motion.div
+                        key={`edu-details-${edu.id}`}
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.28, ease: "easeOut" }}
+                        onAnimationComplete={refreshSmoothScroll}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-4 space-y-4 pt-3 border-t border-[#1e2348]">
+                          {/* Description */}
+                          <div>
+                            <h4 className="text-sm font-semibold text-violet-300 mb-2">
+                              Details:
+                            </h4>
+                            <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-300">
+                              {edu.description.map((descItem, i) => (
+                                <li key={i}>{descItem}</li>
+                              ))}
+                            </ul>
+                          </div>
 
-                      {/* Achievements */}
-                      <div>
-                        <h4 className="text-sm font-semibold text-violet-300 mb-2 flex items-center gap-2">
-                          <FiAward aria-hidden="true" /> Achievements:
-                        </h4>
-                        <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-300">
-                          {edu.achievements.map((achievement, i) => (
-                            <li key={i}>{achievement}</li>
-                          ))}
-                        </ul>
-                      </div>
+                          {/* Achievements */}
+                          <div>
+                            <h4 className="text-sm font-semibold text-violet-300 mb-2 flex items-center gap-2">
+                              <FiAward aria-hidden="true" /> Achievements:
+                            </h4>
+                            <ul className="list-disc pl-5 space-y-1.5 text-sm text-gray-300">
+                              {edu.achievements.map((achievement, i) => (
+                                <li key={i}>{achievement}</li>
+                              ))}
+                            </ul>
+                          </div>
 
-                      {/* Link */}
-                      <div className="pt-2">
-                        <a
-                          href={edu.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center text-sm text-violet-400 hover:text-violet-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded"
-                          aria-label={`Visit ${edu.institution} website`}
-                        >
-                          Visit institution <FiExternalLink className="ml-1" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </motion.div>
-                  )}
+                          {/* Link */}
+                          <div className="pt-2">
+                            <a
+                              href={edu.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center text-sm text-violet-400 hover:text-violet-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded"
+                              aria-label={`Visit ${edu.institution} website`}
+                            >
+                              Visit institution <FiExternalLink className="ml-1" aria-hidden="true" />
+                            </a>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </motion.div>
             ))}

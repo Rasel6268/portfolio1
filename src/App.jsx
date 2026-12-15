@@ -1,4 +1,6 @@
 import React, { useEffect } from "react";
+import { useLocation } from "react-router";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -7,41 +9,54 @@ import Skills from "./components/Skills";
 import Projects from "./pages/Projects";
 import Educations from "./components/Educations";
 import ProjectPortfolio from "./components/ProjectProtfolio";
-import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 import ScrollToTop from "./components/ScrollToTop";
+import useSmoothScroll from "./hooks/useSmoothScroll";
+import { scrollToSection, scrollToTop } from "./utils/scrollHelper";
 
 function App() {
-  // Handle in-page smooth scrolling when opening or navigating via hash URLs
+  const location = useLocation();
+
+  // Initialize single app-wide Lenis smooth-scroll controller
+  useSmoothScroll();
+
+  // Handle in-page smooth scrolling for hash URLs and top reset on SPA navigation
   useEffect(() => {
-    if (window.location.hash) {
-      const targetId = window.location.hash.replace('#', '');
-      const element = document.getElementById(targetId);
-      if (element) {
-        const timer = setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 150);
-        return () => clearTimeout(timer);
-      }
+    const hash = location.hash || window.location.hash;
+    if (hash) {
+      const targetId = hash.replace("#", "");
+      const rafId = requestAnimationFrame(() => {
+        scrollToSection(targetId, 16, { updateHash: false });
+      });
+      return () => cancelAnimationFrame(rafId);
     }
-  }, []);
+
+    if (location.key !== "default") {
+      scrollToTop({ immediate: true });
+    }
+    return undefined;
+  }, [location.hash, location.key]);
 
   return (
-    <div className="min-h-screen relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
-      <Navbar />
-      <main id="main-content">
-        <Hero />
-        <About />
-        <Experiences />
-        <Skills />
-        <Projects />
-        <Educations />
-        <ProjectPortfolio />
-        <Blog />
-        <Contact />
-      </main>
-      <ScrollToTop />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen relative text-white">
+        <Navbar />
+        <main
+          id="main-content"
+          className="relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem]"
+        >
+          <Hero />
+          <About />
+          <Experiences />
+          <Skills />
+          <Projects />
+          <Educations />
+          <ProjectPortfolio />
+          <Contact />
+        </main>
+        <ScrollToTop />
+      </div>
+    </MotionConfig>
   );
 }
 
